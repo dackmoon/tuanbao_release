@@ -1,0 +1,19 @@
+{
+  "name": "wechat-backup-snapshot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat CloudBase snapshot backup tools",
+  "scripts": {
+    "backup:all": "node scripts/backup-all.js",
+    "backup:collections": "node scripts/export-collections.js",
+    "backup:compress": "node scripts/compress-snapshot.js",
+    "backup:media": "node scripts/download-media.js",
+    "debug:list-envs": "node scripts/list-envs.js"
+  },
+  "dependencies": {
+    "@cloudbase/manager-node": "^4.10.2",
+    "@cloudbase/node-sdk": "^3.18.1",
+    "archiver": "^7.0.1",
+    "dotenv": "^17.3.1"
+  }
+}

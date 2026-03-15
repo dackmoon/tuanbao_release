@@ -10,10 +10,22 @@ const axiosInstance = axios.create({
   timeoutErrorMessage: '请求超时，请稍后再试'
 });
 
+const apiKey = process.env.DASHSCOPE_API_KEY
+
 // 云函数入口函数
 exports.main = async (event, context) => {
   const { message, sessionId } = event
   const wxContext = cloud.getWXContext()
+
+  if (!apiKey) {
+    console.error('未配置 DASHSCOPE_API_KEY')
+    return {
+      success: false,
+      response: 'AI 服务暂未配置，请联系管理员处理。',
+      error: 'DASHSCOPE_API_KEY is missing',
+      sessionId: sessionId || Date.now().toString()
+    }
+  }
 
 
   try {
@@ -23,7 +35,7 @@ exports.main = async (event, context) => {
       url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY || 'sk-d282b1312f09400d91662ba895f35610'}`
+        'Authorization': `Bearer ${apiKey}`
       },
       data: {
         model: 'qwen-max',

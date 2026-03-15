@@ -309,7 +309,7 @@ Page({
     const timeoutPromise = new Promise((resolve, reject) => {
       setTimeout(() => {
         reject(new Error('请求超时，请稍后再试'));
-      }, 10000); // 10秒超时
+      }, 20000); // 与云函数超时保持一致
     });
     
     // 调用云函数获取AI回复
