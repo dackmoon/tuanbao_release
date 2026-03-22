@@ -17,5 +17,6 @@ mkdir -p "$LOG_DIR"
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] backup start"
   cd "$BACKUP_SCRIPT_DIR"
   npm run backup:all
+  npm run backup:cleanup
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] backup done"
 } >> "$LOG_FILE" 2>&1

@@ -5,6 +5,7 @@
   "description": "WeChat CloudBase snapshot backup tools",
   "scripts": {
     "backup:all": "node scripts/backup-all.js",
+    "backup:cleanup": "node scripts/cleanup-old-backups.js",
     "backup:collections": "node scripts/export-collections.js",
     "backup:compress": "node scripts/compress-snapshot.js",
     "backup:media": "node scripts/download-media.js",

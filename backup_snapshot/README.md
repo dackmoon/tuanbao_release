@@ -10,6 +10,8 @@
 - 生成媒体引用索引 `media-references.json`
 - 下载云存储文件到快照目录
 - 生成 zip 压缩归档
+- 自动清理旧备份
+- 手工恢复文档
 
 后续再继续补：
 
@@ -21,6 +23,7 @@
 backup_snapshot/
   scripts/
     backup-all.js
+    cleanup-old-backups.js
     compress-snapshot.js
     export-collections.js
     download-media.js
@@ -67,6 +70,7 @@ npm run backup:all
 npm run backup:collections
 npm run backup:media
 npm run backup:compress
+npm run backup:cleanup
 ```
 
 执行成功后会生成：
@@ -95,4 +99,6 @@ npm run backup:compress
 - `media-references.json` 会提前把 `cloud://` 文件引用扫描出来，便于下一步下载头像、图片和视频。
 - `backup:media` 会读取最新一天的快照目录，也可以通过环境变量 `SNAPSHOT_DATE=YYYY-MM-DD` 指定某一天快照进行下载。
 - `backup:compress` 会把最新一天的快照目录压缩成同名 zip，也可以通过环境变量 `SNAPSHOT_DATE=YYYY-MM-DD` 指定某一天。
+- `backup:cleanup` 会按 `RETENTION_DAYS` 只保留最近几天的快照目录和 zip，默认保留 `7` 天。
 - `backup:all` 会先导出集合，再下载当前快照引用的媒体文件，最后生成 zip，适合作为以后服务器定时任务的统一入口。
+- 恢复步骤见 `backup_snapshot/RESTORE.md`，当前恢复以手工执行为主。

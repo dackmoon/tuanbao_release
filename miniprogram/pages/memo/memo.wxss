@@ -155,8 +155,9 @@ page {
 }
 
 .memo-item.selected {
-  background-color: #E3F2FD;
-  border-left: 6rpx solid #007AFF; /* 添加左侧蓝色边框表示选中 */
+  background-color: #E3F2FD !important;
+  border-left: 6rpx solid #007AFF !important; /* 添加左侧蓝色边框表示选中 */
+  box-shadow: 0 4rpx 20rpx rgba(33, 150, 243, 0.3) !important;
 }
 
 .memo-item:active {
@@ -181,8 +182,9 @@ page {
 }
 
 .checkbox.checked {
-  background-color: #007AFF;
-  border-color: #007AFF;
+  background-color: #007AFF !important;
+  border-color: #007AFF !important;
+  transform: scale(1.1);
 }
 
 .check-icon {

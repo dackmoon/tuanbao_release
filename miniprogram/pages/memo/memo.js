@@ -57,12 +57,12 @@ Page({
       name: 'getMemos',
       data: {},
       success: res => {
-        console.log('获取备忘录列表成功:', res)
         if (res.result.success) {
-          // 处理时间格式
+          // 处理时间格式并初始化选中状态
           const memoList = res.result.data.map(memo => ({
             ...memo,
-            updateTime: new Date(memo.updateTime)
+            updateTime: new Date(memo.updateTime),
+            isSelected: false // 初始化时都未选中
           }))
           
           this.setData({
@@ -139,12 +139,12 @@ Page({
         keyword: searchValue
       },
       success: res => {
-        console.log('搜索备忘录成功:', res)
         if (res.result.success) {
-          // 处理时间格式
+          // 处理时间格式并初始化选中状态
           const searchResults = res.result.data.map(memo => ({
             ...memo,
-            updateTime: new Date(memo.updateTime)
+            updateTime: new Date(memo.updateTime),
+            isSelected: false // 搜索结果初始时都未选中
           }))
           
           this.setData({
@@ -183,6 +183,18 @@ Page({
     this.setData({
       isEditMode: !this.data.isEditMode,
       selectedMemos: [] // 清空选中状态
+    }, () => {
+      // 更新memoList的选中状态
+      if (this.data.isEditMode) {
+        const updatedMemoList = this.data.memoList.map(item => ({
+          ...item,
+          isSelected: false // 进入编辑模式时，所有项目都未选中
+        }))
+        
+        this.setData({
+          memoList: updatedMemoList
+        })
+      }
     })
   },
 
@@ -193,8 +205,8 @@ Page({
     const memoId = e.currentTarget.dataset.id
     const selectedMemos = [...this.data.selectedMemos]
     
-    const index = selectedMemos.indexOf(memoId)
-    if (index > -1) {
+    if (selectedMemos.includes(memoId)) {
+      const index = selectedMemos.indexOf(memoId)
       selectedMemos.splice(index, 1)
     } else {
       selectedMemos.push(memoId)
@@ -202,6 +214,16 @@ Page({
     
     this.setData({
       selectedMemos
+    }, () => {
+      // 更新每个备忘录的选中状态
+      const updatedMemoList = this.data.memoList.map(item => ({
+        ...item,
+        isSelected: this.data.selectedMemos.indexOf(item._id) > -1
+      }))
+      
+      this.setData({
+        memoList: updatedMemoList
+      })
     })
   },
 
@@ -235,7 +257,6 @@ Page({
               memoIds: selectedMemos
             },
             success: res => {
-              console.log('批量删除备忘录成功:', res)
               if (res.result.success) {
                 wx.showToast({
                   title: res.result.message || '删除成功',

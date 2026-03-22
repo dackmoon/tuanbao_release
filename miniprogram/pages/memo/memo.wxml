@@ -37,14 +37,14 @@
       <view 
         wx:for="{{memoList}}" 
         wx:key="_id" 
-        class="memo-item {{isEditMode ? 'edit-mode' : ''}} {{selectedMemos.indexOf(item._id) > -1 ? 'selected' : ''}}"
-        bindtap="navigateToEdit"
+        class="memo-item {{isEditMode ? 'edit-mode' : ''}} {{item.isSelected ? 'selected' : ''}}"
+        bindtap="{{isEditMode ? 'toggleMemoSelection' : 'navigateToEdit'}}"
         data-id="{{item._id}}"
       >
         <!-- 选择框（编辑模式下显示） -->
-        <view wx:if="{{isEditMode}}" class="memo-checkbox">
-          <view class="checkbox {{selectedMemos.indexOf(item._id) > -1 ? 'checked' : ''}}">
-            <text wx:if="{{selectedMemos.indexOf(item._id) > -1}}" class="check-icon">✓</text>
+        <view wx:if="{{isEditMode}}" class="memo-checkbox" catchtap="toggleMemoSelection" data-id="{{item._id}}">
+          <view class="checkbox {{item.isSelected ? 'checked' : ''}}">
+            <text wx:if="{{item.isSelected}}" class="check-icon">✓</text>
           </view>
         </view>
         
