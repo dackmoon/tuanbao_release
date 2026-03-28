@@ -111,15 +111,14 @@ Page({
       mask: true
     });
 
-    const db = wx.cloud.database();
-    
     // 获取动态详情
+    const db = wx.cloud.database();
     db.collection('moments')
       .doc(this.data.momentId)
       .get()
       .then(res => {
         const moment = res.data;
-        
+
         if (!moment) {
           wx.hideLoading();
           wx.showToast({
@@ -131,7 +130,7 @@ Page({
           }, 1500);
           return;
         }
-        
+
         // 处理创建时间的显示
         const createTime = new Date(moment.createTime);
         const year = createTime.getFullYear();
@@ -140,18 +139,19 @@ Page({
         const hour = createTime.getHours();
         const minute = createTime.getMinutes();
         moment.createTime = `${year}-${month < 10 ? '0' + month : month}-${date < 10 ? '0' + date : date} ${hour < 10 ? '0' + hour : hour}:${minute < 10 ? '0' + minute : minute}`;
-        
+
         // 初始化点赞和评论数据
         moment.isLiked = false;
+        moment.likeLoading = false;
         moment.likeCount = 0;
         moment.commentCount = 0;
         moment.likes = [];
         moment.comments = [];
-        
+
         this.setData({
           moment: moment
         });
-        
+
         // 获取点赞和评论信息
         this.fetchLikesAndComments();
       })
@@ -167,73 +167,79 @@ Page({
 
   // 获取点赞和评论信息
   fetchLikesAndComments() {
-    const db = wx.cloud.database();
-    const _ = db.command;
     const momentId = this.data.momentId;
     const userId = this.data.userId;
-    
-    // 获取点赞信息
-    const likesPromise = db.collection('likes')
-      .where({
-        momentId: momentId
-      })
-      .get();
-    
-    // 获取评论信息
-    const commentsPromise = db.collection('comments')
-      .where({
-        momentId: momentId
-      })
-      .orderBy('createTime', 'asc')
-      .get();
-    
-    Promise.all([likesPromise, commentsPromise])
-      .then(([likesRes, commentsRes]) => {
-        const likes = likesRes.data;
-        const comments = commentsRes.data;
-        
-        // 处理点赞数据
-        const moment = { ...this.data.moment };
-        moment.likeCount = likes.length;
-        moment.isLiked = likes.some(like => like.userId === userId);
-        moment.likes = likes;
-        
-        // 生成点赞文本
-        if (likes.length > 0) {
-          const likeUsers = likes.map(like => like.userInfo.nickName);
-          moment.likesText = likeUsers.join('、');
+
+    // 使用云函数获取点赞和评论信息
+    Promise.all([
+      wx.cloud.callFunction({
+        name: 'getLikes',
+        data: {
+          momentId: momentId
         }
-        
-        // 处理评论数据
-        moment.commentCount = comments.length;
-        
-        // 格式化评论时间
-        const formattedComments = comments.map(comment => {
-          const createTime = new Date(comment.createTime);
-          const year = createTime.getFullYear();
-          const month = createTime.getMonth() + 1;
-          const date = createTime.getDate();
-          const hour = createTime.getHours();
-          const minute = createTime.getMinutes();
-          
-          return {
-            ...comment,
-            createTimeFormatted: `${month < 10 ? '0' + month : month}-${date < 10 ? '0' + date : date} ${hour < 10 ? '0' + hour : hour}:${minute < 10 ? '0' + minute : minute}`
-          };
-        });
-        
-        moment.comments = formattedComments;
-        
-        this.setData({
-          moment: moment
-        });
-        
-        wx.hideLoading();
+      }),
+      wx.cloud.callFunction({
+        name: 'getComments',
+        data: {
+          momentId: momentId
+        }
       })
-      .catch(err => {
-        console.error('获取点赞和评论信息失败:', err);
-        wx.hideLoading();
+    ])
+    .then(([likesRes, commentsRes]) => {
+      const { likes, likeCount, isUserLiked } = likesRes.result.data;
+      const { comments, commentCount } = commentsRes.result.data;
+
+      // 处理点赞数据
+      const moment = { ...this.data.moment };
+      moment.likeCount = likeCount;
+      moment.isLiked = isUserLiked;
+      moment.likeLoading = false;
+      moment.likes = likes;
+
+      // 生成点赞文本 - 增加对userInfo的检查
+      if (likes.length > 0) {
+        const validLikes = likes.filter(like => like.userInfo && like.userInfo.nickName);
+        if (validLikes.length > 0) {
+          const likeUsers = validLikes.map(like => like.userInfo.nickName);
+          moment.likesText = likeUsers.join('、');
+        } else {
+          moment.likesText = '';
+        }
+      } else {
+        moment.likesText = '';
+      }
+
+      // 处理评论数据
+      moment.commentCount = commentCount;
+
+      // 格式化评论时间
+      const formattedComments = comments.map(comment => {
+        const createTime = new Date(comment.createTime);
+        const year = createTime.getFullYear();
+        const month = createTime.getMonth() + 1;
+        const date = createTime.getDate();
+        const hour = createTime.getHours();
+        const minute = createTime.getMinutes();
+
+        return {
+          ...comment,
+          createTimeFormatted: `${month < 10 ? '0' + month : month}-${date < 10 ? '0' + date : date} ${hour < 10 ? '0' + hour : hour}:${minute < 10 ? '0' + minute : minute}`,
+          canDelete: comment.userId === userId || moment.userId === userId
+        };
       });
+
+      moment.comments = formattedComments;
+
+      this.setData({
+        moment: moment
+      });
+
+      wx.hideLoading();
+    })
+    .catch(err => {
+      console.error('获取点赞和评论信息失败:', err);
+      wx.hideLoading();
+    });
   },
 
   // 点赞/取消点赞
@@ -245,98 +251,57 @@ Page({
       });
       return;
     }
-    
+
     const momentId = this.data.momentId;
-    const isLiked = this.data.moment.isLiked;
-    
-    const db = wx.cloud.database();
-    
-    if (isLiked) {
-      // 取消点赞
-      db.collection('likes')
-        .where({
-          momentId: momentId,
-          userId: this.data.userId
-        })
-        .remove()
-        .then(res => {
-          // 更新本地数据
-          const moment = { ...this.data.moment };
-          moment.isLiked = false;
-          moment.likeCount--;
-          
-          // 更新点赞列表
-          const likes = moment.likes.filter(like => like.userId !== this.data.userId);
-          moment.likes = likes;
-          
-          // 更新点赞文本
-          if (likes.length > 0) {
-            const likeUsers = likes.map(like => like.userInfo.nickName);
-            moment.likesText = likeUsers.join('、');
-          } else {
-            moment.likesText = '';
-          }
-          
-          this.setData({
-            moment: moment
-          });
-        })
-        .catch(err => {
-          console.error('取消点赞失败:', err);
-          wx.showToast({
-            title: '操作失败',
-            icon: 'none'
-          });
-        });
-    } else {
-      // 点赞
-      db.collection('likes')
-        .add({
-          data: {
-            momentId: momentId,
-            userId: this.data.userId,
-            userInfo: {
-              nickName: this.data.userInfo.nickName,
-              avatarUrl: this.data.userInfo.avatarUrl
-            },
-            createTime: db.serverDate()
-          }
-        })
-        .then(res => {
-          // 更新本地数据
-          const moment = { ...this.data.moment };
-          moment.isLiked = true;
-          moment.likeCount++;
-          
-          // 更新点赞列表
-          const newLike = {
-            _id: res._id,
-            momentId: momentId,
-            userId: this.data.userId,
-            userInfo: {
-              nickName: this.data.userInfo.nickName,
-              avatarUrl: this.data.userInfo.avatarUrl
-            }
-          };
-          moment.likes.push(newLike);
-          
-          // 更新点赞文本
-          const likes = moment.likes;
-          const likeUsers = likes.map(like => like.userInfo.nickName);
-          moment.likesText = likeUsers.join('、');
-          
-          this.setData({
-            moment: moment
-          });
-        })
-        .catch(err => {
-          console.error('点赞失败:', err);
-          wx.showToast({
-            title: '操作失败',
-            icon: 'none'
-          });
-        });
-    }
+    const currentMoment = this.data.moment;
+    if (!currentMoment || currentMoment.likeLoading) return;
+    const isLiked = currentMoment.isLiked;
+    const previousLikeCount = currentMoment.likeCount || 0;
+
+    // 在发送请求前先更新UI以提供即时反馈
+    const moment = { ...this.data.moment };
+    moment.isLiked = !isLiked;
+    moment.likeLoading = true;
+    moment.likeCount = isLiked
+      ? Math.max(0, previousLikeCount - 1)
+      : previousLikeCount + 1;
+    this.setData({
+      moment: moment
+    });
+
+    wx.cloud.callFunction({
+      name: isLiked ? 'removeLike' : 'addLike',
+      data: {
+        momentId: momentId
+      }
+    })
+    .then(res => {
+      if (!res.result.success) {
+        throw new Error(res.result.error || '操作失败');
+      }
+      return this.fetchLikesAndComments();
+    })
+    .catch(err => {
+      // 请求失败，回滚UI状态
+      const rollbackMoment = { ...this.data.moment };
+      rollbackMoment.isLiked = isLiked;
+      rollbackMoment.likeCount = previousLikeCount;
+      rollbackMoment.likeLoading = false;
+      this.setData({
+        moment: rollbackMoment
+      });
+
+      console.error('点赞操作失败:', err);
+      wx.showToast({
+        title: err.message || '操作失败',
+        icon: 'none'
+      });
+    })
+    .finally(() => {
+      const latestMoment = { ...this.data.moment };
+      latestMoment.likeLoading = false;
+      this.setData({ moment: latestMoment });
+    });
   },
 
   // 聚焦评论输入框
@@ -370,7 +335,7 @@ Page({
       });
       return;
     }
-    
+
     if (!this.data.commentContent.trim()) {
       wx.showToast({
         title: '请输入评论内容',
@@ -378,78 +343,85 @@ Page({
       });
       return;
     }
-    
-    const db = wx.cloud.database();
-    
-    // 创建评论数据
-    const commentData = {
-      momentId: this.data.momentId,
-      content: this.data.commentContent,
-      userId: this.data.userId,
-      userInfo: {
-        nickName: this.data.userInfo.nickName,
-        avatarUrl: this.data.userInfo.avatarUrl
-      },
-      createTime: db.serverDate()
-    };
-    
-    // 保存到云数据库
-    db.collection('comments')
-      .add({
-        data: commentData
-      })
-      .then(res => {
+
+    // 调用云函数添加评论
+    wx.cloud.callFunction({
+      name: 'addComment',
+      data: {
+        momentId: this.data.momentId,
+        content: this.data.commentContent
+      }
+    })
+    .then(res => {
+      if (res.result.success) {
         wx.showToast({
           title: '评论成功',
           icon: 'success'
         });
-        
+
         this.setData({
           commentContent: ''
         });
-        
+
         // 重新加载评论
         this.fetchLikesAndComments();
-      })
-      .catch(err => {
-        console.error('评论失败:', err);
+      } else {
+        console.error('评论失败:', res.result.error);
         wx.showToast({
-          title: '评论失败',
+          title: res.result.error || '评论失败',
           icon: 'none'
         });
+      }
+    })
+    .catch(err => {
+      console.error('评论失败:', err);
+      wx.showToast({
+        title: '评论失败',
+        icon: 'none'
       });
+    });
   },
 
   // 删除评论
   deleteComment(e) {
     const commentId = e.currentTarget.dataset.id;
-    
+
     wx.showModal({
       title: '提示',
       content: '确定要删除这条评论吗？',
       success: res => {
         if (res.confirm) {
-          const db = wx.cloud.database();
-          
-          db.collection('comments')
-            .doc(commentId)
-            .remove()
-            .then(() => {
+          // 调用云函数删除评论
+          wx.cloud.callFunction({
+            name: 'deleteComment',
+            data: {
+              commentId: commentId
+            }
+          })
+          .then(res => {
+            if (res.result.success) {
               wx.showToast({
                 title: '删除成功',
                 icon: 'success'
               });
-              
+
               // 重新加载评论
               this.fetchLikesAndComments();
-            })
-            .catch(err => {
-              console.error('删除评论失败:', err);
+            } else {
+              console.error('删除评论失败:', res.result.error);
               wx.showToast({
-                title: '删除失败',
+                title: res.result.error || '删除失败',
                 icon: 'none'
               });
+            }
+          })
+          .catch(err => {
+            console.error('删除评论失败:', err);
+            wx.showToast({
+              title: '删除失败',
+              icon: 'none'
             });
+          });
         }
       }
     });
@@ -489,10 +461,10 @@ Page({
             title: '删除中...',
             mask: true
           });
-          
+
           const db = wx.cloud.database();
           const _ = db.command;
-          
+
           // 删除动态
           db.collection('moments')
             .doc(this.data.momentId)
@@ -503,7 +475,7 @@ Page({
                 db.collection('likes').where({ momentId: this.data.momentId }).remove(),
                 db.collection('comments').where({ momentId: this.data.momentId }).remove()
               ];
-              
+
               return Promise.all(deletePromises);
             })
             .then(() => {
@@ -512,7 +484,7 @@ Page({
                 title: '删除成功',
                 icon: 'success'
               });
-              
+
               // 返回上一页
               setTimeout(() => {
                 wx.navigateBack();

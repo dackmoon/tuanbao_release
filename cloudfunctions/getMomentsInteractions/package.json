@@ -1,0 +1,14 @@
+{
+  "name": "getMomentsInteractions",
+  "version": "1.0.0",
+  "description": "批量获取动态互动信息（点赞和评论）",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

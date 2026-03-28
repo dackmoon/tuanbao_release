@@ -67,12 +67,13 @@
 
 ### 云函数
 
-当前业务主用云函数大致分为 4 组：
+当前业务主用云函数大致分为 5 组：
 
 - 用户：`getUserInfo`、`saveUserInfo`
 - 日程：`getSchedules`、`addSchedule`、`updateSchedule`、`deleteSchedule`
 - 操作记录：`createOperationRecord`、`getAllOperationRecords`、`deleteOperationRecord`、`deleteAllOperationRecords`、`deleteAllSchedules`
 - 备忘录：`getMemos`、`addMemo`、`updateMemo`、`deleteMemos`、`searchMemos`
+- 互动：`addLike`、`removeLike`、`addComment`、`deleteComment`、`getLikes`、`getComments`、`getMomentsInteractions`
 
 此外还有：
 
@@ -205,5 +206,6 @@
 
 ## 后续待做
 - 成长数据页面
-  --
 - 语音录入功能
+- 优化瞬间页面性能（图片懒加载、分页）
+- 完善AI对话体验（加载状态、错误处理）
