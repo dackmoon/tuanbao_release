@@ -42,14 +42,24 @@ exports.main = async (event, context) => {
     // 计算总评论数
     const commentCount = commentsResult.data.length
 
+    const momentAuthorOpenid = momentResult.data && momentResult.data._openid
+      ? momentResult.data._openid
+      : ''
+
     // 处理评论数据，添加用户是否可以删除的信息
     const processedComments = commentsResult.data.map(comment => {
       // 检查是否是评论作者或动态作者
       const canDelete = comment.userId === openid ||
-        momentResult.data[0]._openid === openid
+        momentAuthorOpenid === openid
 
       return {
         ...comment,
+        userInfo: (comment.userInfo && comment.userInfo.nickName)
+          ? comment.userInfo
+          : {
+              nickName: '未知用户',
+              avatarUrl: ''
+            },
         canDelete: canDelete
       }
     })

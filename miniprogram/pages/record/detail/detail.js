@@ -11,7 +11,8 @@ Page({
     isLoggedIn: false,
     userId: '',
     commentContent: '',
-    commentFocus: false
+    commentFocus: false,
+    showCommentInput: false
   },
 
   /**
@@ -224,7 +225,7 @@ Page({
         return {
           ...comment,
           createTimeFormatted: `${month < 10 ? '0' + month : month}-${date < 10 ? '0' + date : date} ${hour < 10 ? '0' + hour : hour}:${minute < 10 ? '0' + minute : minute}`,
-          canDelete: comment.userId === userId || moment.userId === userId
+          canDelete: !!comment.canDelete
         };
       });
 
@@ -315,7 +316,17 @@ Page({
     }
     
     this.setData({
+      showCommentInput: true,
       commentFocus: true
+    });
+  },
+
+  // 收起评论输入框
+  hideCommentInput() {
+    this.setData({
+      showCommentInput: false,
+      commentFocus: false,
+      commentContent: ''
     });
   },
 
@@ -360,7 +371,9 @@ Page({
         });
 
         this.setData({
-          commentContent: ''
+          commentContent: '',
+          showCommentInput: false,
+          commentFocus: false
         });
 
         // 重新加载评论

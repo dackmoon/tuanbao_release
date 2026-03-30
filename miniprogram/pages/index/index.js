@@ -46,6 +46,9 @@ Page({
       nickName: '团宝儿的助手',
     }
   },
+
+  _isSending: false,
+  _lastSendAt: 0,
   
   onLoad() {
     // 检查是否支持wx.getUserProfile
@@ -265,6 +268,12 @@ Page({
   
   // 发送消息到AI
   sendMessage() {
+    // 防止短时间重复触发（回车 + 点击）
+    const now = Date.now();
+    if (this._isSending || (this._lastSendAt && now - this._lastSendAt < 500)) {
+      return;
+    }
+
     const { inputMessage, chatMessages, userInfo, sessionId } = this.data;
     
     // 检查消息是否为空
@@ -287,6 +296,9 @@ Page({
       
       return;
     }
+
+    this._isSending = true;
+    this._lastSendAt = now;
     
     // 添加用户消息到聊天记录
     const newMessages = [...chatMessages, {
@@ -306,10 +318,11 @@ Page({
     this.scrollToBottom();
     
     // 设置超时处理
+    let timeoutId = null;
     const timeoutPromise = new Promise((resolve, reject) => {
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         reject(new Error('请求超时，请稍后再试'));
-      }, 20000); // 与云函数超时保持一致
+      }, 30000); // 与云函数超时保持一致
     });
     
     // 调用云函数获取AI回复
@@ -357,6 +370,11 @@ Page({
         this.handleAIError(err.message);
       })
       .finally(() => {
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+          timeoutId = null;
+        }
+        this._isSending = false;
         this.setData({
           isLoading: false
         });

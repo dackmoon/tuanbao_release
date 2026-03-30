@@ -52,7 +52,10 @@ exports.main = async (event, context) => {
     }).get()
 
     const userInfo = userResult.data && userResult.data.length > 0
-      ? userResult.data[0].userInfo
+      ? {
+          nickName: userResult.data[0].nickName || '未知用户',
+          avatarUrl: userResult.data[0].avatarUrl || ''
+        }
       : {
           nickName: '未知用户',
           avatarUrl: ''

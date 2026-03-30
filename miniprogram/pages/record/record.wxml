@@ -114,6 +114,7 @@
   <!-- 评论输入框 (固定在底部) -->
   <view class="comment-input-container" wx:if="{{showCommentInput}}">
     <input class="comment-input" placeholder="说点什么..." focus="{{showCommentInput}}" confirm-type="send" bindconfirm="submitComment" value="{{commentContent}}" bindinput="onCommentInput"/>
+    <view class="send-btn" bindtap="hideCommentInput">取消</view>
     <view class="send-btn" bindtap="submitComment">发送</view>
   </view>
   

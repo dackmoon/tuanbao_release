@@ -83,7 +83,7 @@
           <text class="comment-text">{{item.content}}</text>
           
           <!-- 删除评论按钮 (仅显示给评论发布者或动态发布者) -->
-          <view class="delete-comment" wx:if="{{item.userId === userInfo.userId || moment.userId === userInfo.userId}}" catchtap="deleteComment" data-id="{{item._id}}">
+          <view class="delete-comment" wx:if="{{item.canDelete}}" catchtap="deleteComment" data-id="{{item._id}}">
             <image class="delete-icon" src="/assert/icon/delete.png" mode="aspectFit"></image>
           </view>
         </view>
@@ -97,8 +97,9 @@
   </view>
   
   <!-- 评论输入框 (固定在底部) -->
-  <view class="comment-input-container">
+  <view class="comment-input-container" wx:if="{{showCommentInput}}">
     <input class="comment-input" placeholder="说点什么..." focus="{{commentFocus}}" confirm-type="send" bindconfirm="submitComment" value="{{commentContent}}" bindinput="onCommentInput"/>
+    <view class="send-btn" bindtap="hideCommentInput">取消</view>
     <view class="send-btn" bindtap="submitComment">发送</view>
   </view>
 </view> 

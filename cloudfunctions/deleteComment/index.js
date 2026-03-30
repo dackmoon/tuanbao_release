@@ -32,15 +32,15 @@ exports.main = async (event, context) => {
       }
     }
 
-    const comment = commentResult.data[0]
+    const comment = commentResult.data
 
     // 检查权限：只有评论作者或动态作者才能删除评论
     const isCommentAuthor = comment.userId === openid
 
     // 获取动态信息以检查是否为动态作者
     const momentResult = await db.collection('moments').doc(comment.momentId).get()
-    const isMomentAuthor = momentResult.data && momentResult.data.length > 0
-      && momentResult.data[0]._openid === openid
+    const isMomentAuthor = momentResult.data
+      && momentResult.data._openid === openid
 
     if (!isCommentAuthor && !isMomentAuthor) {
       return {

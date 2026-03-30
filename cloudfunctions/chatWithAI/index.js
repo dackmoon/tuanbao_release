@@ -6,7 +6,7 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
 // 设置axios超时时间
 const axiosInstance = axios.create({
-  timeout: 25000, // 25秒超时
+  timeout: 28000, // 小于云函数30秒上限，预留收尾时间
   timeoutErrorMessage: '请求超时，请稍后再试'
 });
 

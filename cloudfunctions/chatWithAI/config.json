@@ -2,7 +2,7 @@
   "permissions": {
     "openapi": []
   },
-  "timeout": 20,
+  "timeout": 30,
   "envVariables": {},
   "vpc": {
     "enableAccess": false
