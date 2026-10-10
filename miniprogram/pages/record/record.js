@@ -45,6 +45,10 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    // 同步自定义（浮空）tabBar 的选中态——custom tabBar 需各页自行同步
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2, hidden: false })
+    }
     this.checkLoginStatus();
   },
 
@@ -759,6 +763,15 @@ Page({
       currentMomentIndex: index,
       commentContent: ''
     });
+
+    this.toggleTabBar(true);
+  },
+
+  // 显隐自定义（浮空）tabBar：评论输入时让它让位，避免与输入框/键盘重叠
+  toggleTabBar(hidden) {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ hidden });
+    }
   },
 
   // 隐藏评论输入框
@@ -769,6 +782,8 @@ Page({
       currentMomentIndex: -1,
       commentContent: ''
     });
+
+    this.toggleTabBar(false);
   },
 
   // 评论内容输入
@@ -822,6 +837,8 @@ Page({
           showCommentInput: false,
           commentContent: ''
         });
+
+        this.toggleTabBar(false);
 
         wx.showToast({
           title: '评论成功',

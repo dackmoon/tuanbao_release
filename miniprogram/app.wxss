@@ -1,4 +1,127 @@
 /**app.wxss**/
+/* ============================================================================
+   Design Tokens · 设计契约（改这里，全局生效）
+   规则：页面 wxss 只引用变量，不再写死色值 / 字号 / 圆角。
+   间距变量供新增样式使用；历史 off-grid 间距的收敛需要配合视觉走查，单独一轮做。
+   ============================================================================ */
+page {
+  /* 品牌色：唯一主色（暖橙，贴合亲子成长记录场景） */
+  --brand: #ff8c42;
+  --brand-deep: #e8732a;
+  --brand-strong: #db610f;  /* 中等强调：大字号、图标和装饰 */
+  --brand-action: #c45108;  /* 可访问交互色：普通文字/白字按钮，对白色约 4.64:1 */
+  --brand-soft: #fff3e9;
+
+  /* 语义色（微信绿仅用于成功态，不再当主色用） */
+  --success: #07c160;
+  --success-deep: #06ad56;
+  --success-action: #057a3e; /* 白字微信登录/成功按钮，对比度满足普通文字要求 */
+  --warning: #ff9500;
+  --danger: #ff4d4f;
+  --danger-soft: #fff0f0;
+  --disabled: #cccccc;
+
+  /* 文字 3 档 */
+  --text-1: #292929;
+  --text-2: #666666;
+  --text-3: #999999;
+
+  /* 背景与分隔线 */
+  --bg-page: #f7f7f7;
+  --bg-card: #ffffff;
+  --divider: #efefef;
+
+  /* 现代暖色表面：玻璃是渐进增强，实体表面仍是默认容器 */
+  --surface-page-start: #fff6ee;
+  --surface-page-end: #fdf9f6;
+  --surface-solid: var(--bg-card);
+  --surface-subtle: var(--brand-soft);
+  --surface-glass: rgba(255, 255, 255, 0.62);
+  --surface-glass-strong: rgba(255, 255, 255, 0.76);
+  --glass-edge: rgba(219, 97, 15, 0.10);
+
+  /* 字号 6 档 */
+  --fs-xs: 22rpx;
+  --fs-sm: 24rpx;
+  --fs-md: 28rpx;
+  --fs-lg: 32rpx;
+  --fs-xl: 40rpx;
+  --fs-display: 48rpx;
+
+  /* 圆角 4 档：小控件 8 / 卡片 16 / 大卡片·弹层 24 / 胶囊·圆形 999 */
+  --radius-s: 8rpx;
+  --radius-m: 16rpx;
+  --radius-l: 24rpx;
+  --radius-pill: 999rpx;
+
+  /* 间距 4 档（8 的倍数） */
+  /* 自定义浮空 tabBar 的尺寸契约（改这里即可整体调整） */
+  --tabbar-height: 108rpx;   /* 胶囊高度 */
+  --tabbar-gap: 20rpx;       /* 距屏幕底部间距（安全区之外） */
+  --tabbar-side: 24rpx;      /* 左右内缩 */
+  --tabbar-top: calc(var(--tabbar-gap) + var(--tabbar-height));
+  --tabbar-clearance: 176rpx; /* 页面内容需预留的底部空间 */
+
+  --sp-1: 8rpx;
+  --sp-2: 16rpx;
+  --sp-3: 24rpx;
+  --sp-4: 32rpx;
+
+  /* 轻玻璃与现代卡片效果 */
+  --glass-blur: 20rpx;
+  --shadow-card: 0 8rpx 28rpx rgba(41, 41, 41, 0.07);
+  --shadow-glass: 0 8rpx 28rpx rgba(219, 97, 15, 0.10);
+  --shadow-float: 0 14rpx 40rpx rgba(41, 41, 41, 0.12);
+  --highlight-inset: inset 0 2rpx 0 rgba(255, 255, 255, 0.90);
+  --lowlight-inset: inset 0 -1rpx 0 rgba(41, 41, 41, 0.06);
+  --page-gutter: 24rpx;
+  --section-gap: 24rpx;
+
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(
+    180deg,
+    var(--surface-page-start) 0%,
+    var(--surface-page-end) 42%,
+    var(--surface-page-end) 100%
+  );
+}
+
+.page-section {
+  position: relative;
+  z-index: 1;
+  margin: var(--section-gap) var(--page-gutter) 0;
+  box-sizing: border-box;
+}
+
+.surface-solid {
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-glass {
+  background: var(--surface-glass);
+  border: 1rpx solid var(--glass-edge);
+  box-shadow:
+    var(--shadow-glass),
+    var(--highlight-inset),
+    var(--lowlight-inset);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.surface-subtle {
+  background: var(--surface-subtle);
+}
+
 .container {
   display: flex;
   flex-direction: column;
@@ -16,12 +139,4 @@ button:focus{
 
 button::after{
   border: none;
-}
-
-
-page {
-  background: #f6f6f6;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
 }

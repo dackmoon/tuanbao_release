@@ -34,15 +34,18 @@ Page({
     ],
     // 近期行程数据
     upcomingSchedules: [],
+    scheduleLoadFailed: false,
     
     // AI对话相关
     chatMessages: [],
     inputMessage: '',
+    canSendMessage: false,
+    chatScrollIntoView: '',
     isLoading: false,
     sessionId: '',
     // AI助手信息
     botInfo: {
-      avatarUrl: 'https://636c-cloud1-0gpdzlered1eb63e-1347862742.tcb.qcloud.la/assert/icon/ai.png?sign=6651ef51cc03582cefe1c35b446fcdd6&t=1742275705',
+      avatarUrl: '/assert/icon/ai_avatar.png',
       nickName: '团宝儿的助手',
     }
   },
@@ -71,6 +74,10 @@ Page({
   },
   
   onShow() {
+    // 同步自定义（浮空）tabBar 的选中态——custom tabBar 需各页自行同步
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 0 })
+    }
     // 每次显示页面时检查登录状态
     this.checkLoginStatus()
     // 获取近期行程数据
@@ -95,6 +102,10 @@ Page({
   
   // 获取近期行程数据
   getUpcomingSchedules() {
+    this.setData({
+      scheduleLoadFailed: false
+    })
+
     wx.showLoading({
       title: '加载中...',
     })
@@ -111,12 +122,16 @@ Page({
           const upcomingSchedules = this.processSchedules(schedules)
           
           this.setData({
-            upcomingSchedules: upcomingSchedules
+            upcomingSchedules: upcomingSchedules,
+            scheduleLoadFailed: false
           })
         }
       },
       fail: err => {
         console.error('获取日程失败', err)
+        this.setData({
+          scheduleLoadFailed: true
+        })
         wx.showToast({
           title: '获取日程失败',
           icon: 'none'
@@ -261,8 +276,10 @@ Page({
   
   // 处理输入框内容变化
   handleInputChange(e) {
+    const inputMessage = e.detail.value
     this.setData({
-      inputMessage: e.detail.value
+      inputMessage,
+      canSendMessage: inputMessage.trim() !== ''
     });
   },
   
@@ -311,6 +328,7 @@ Page({
     this.setData({
       chatMessages: newMessages,
       inputMessage: '',
+      canSendMessage: false,
       isLoading: true
     });
     
@@ -407,18 +425,14 @@ Page({
   
   // 滚动到聊天窗口底部
   scrollToBottom() {
-    setTimeout(() => {
-      const query = wx.createSelectorQuery();
-      query.select('#chat-container').boundingClientRect();
-      query.selectViewport().scrollOffset();
-      query.exec(res => {
-        if (res && res[0] && res[1]) {
-          wx.pageScrollTo({
-            scrollTop: res[0].bottom,
-            duration: 300
-          });
-        }
-      });
-    }, 100);
+    this.setData({
+      chatScrollIntoView: ''
+    }, () => {
+      setTimeout(() => {
+        this.setData({
+          chatScrollIntoView: 'chat-bottom'
+        })
+      }, 50)
+    })
   },
 })

@@ -1,0 +1,37 @@
+[
+  {"out":"index.png","glyph":"home","variant":"outline","color":"#999999","size":96},
+  {"out":"index_selected.png","glyph":"home","variant":"filled","color":"#db610f","size":96},
+  {"out":"schedule.png","glyph":"calendar-month","variant":"outline","color":"#999999","size":96},
+  {"out":"schedule_selected.png","glyph":"calendar-month","variant":"filled","color":"#db610f","size":96},
+  {"out":"record.png","glyph":"camera","variant":"outline","color":"#999999","size":96},
+  {"out":"record_selected.png","glyph":"camera","variant":"filled","color":"#db610f","size":96},
+  {"out":"more.png","glyph":"user","variant":"outline","color":"#999999","size":96},
+  {"out":"more_selected.png","glyph":"user","variant":"filled","color":"#db610f","size":96},
+
+  {"out":"like.png","glyph":"thumb-up","variant":"outline","color":"#ff8c42","size":96},
+  {"out":"liked.png","glyph":"thumb-up","variant":"filled","color":"#db610f","size":96},
+  {"out":"comment.png","glyph":"message-dots","variant":"outline","color":"#ff8c42","size":96},
+  {"out":"search.png","glyph":"search","variant":"outline","color":"#ff8c42","size":96},
+  {"out":"add.png","glyph":"plus","variant":"outline","color":"#ff8c42","size":96},
+  {"out":"add_white.png","glyph":"plus","variant":"outline","color":"#ffffff","size":96},
+  {"out":"image.png","glyph":"photo","variant":"outline","color":"#ff8c42","size":96},
+  {"out":"video.png","glyph":"video","variant":"outline","color":"#ff8c42","size":96},
+  {"out":"ai_avatar.png","glyph":"sparkles","variant":"outline","color":"#ff8c42","size":128},
+  {"out":"empty.png","glyph":"mood-empty","variant":"outline","color":"#ff8c42","size":256},
+
+  {"out":"memo_selected.png","glyph":"notebook","variant":"outline","color":"#ff8c42","size":144},
+  {"out":"growth_selected.png","glyph":"chart-line","variant":"outline","color":"#ff8c42","size":144},
+  {"out":"education_selected.png","glyph":"school","variant":"outline","color":"#ff8c42","size":144},
+  {"out":"finance_selected.png","glyph":"wallet","variant":"outline","color":"#ff8c42","size":144},
+  {"out":"study_selected.png","glyph":"book","variant":"outline","color":"#ff8c42","size":144},
+  {"out":"tools_selected.png","glyph":"tools","variant":"outline","color":"#ff8c42","size":144},
+
+  {"out":"ALT_ai_chatbot.png","glyph":"message-chatbot","variant":"outline","color":"#ff8c42","size":128},
+  {"out":"ALT_empty_calendar_off.png","glyph":"calendar-off","variant":"outline","color":"#ff8c42","size":256},
+  {"out":"ALT_empty_coffee.png","glyph":"coffee","variant":"outline","color":"#ff8c42","size":256},
+  {"out":"ALT_more_dots.png","glyph":"dots","variant":"outline","color":"#999999","size":96},
+  {"out":"ALT_more_dots_filled.png","glyph":"dots","variant":"filled","color":"#db610f","size":96},
+  {"out":"ALT_more_menu2.png","glyph":"menu-2","variant":"outline","color":"#999999","size":96},
+  {"out":"ALT_more_menu2_filled.png","glyph":"menu-2","variant":"filled","color":"#db610f","size":96},
+  {"out":"ALT_more_user_filled.png","glyph":"user","variant":"filled","color":"#db610f","size":96}
+]

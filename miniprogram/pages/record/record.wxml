@@ -1,22 +1,23 @@
-<view class="record-container">
+<view class="record-container page-shell">
   <!-- 搜索框 -->
-  <view class="search-container">
+  <view class="search-container page-section surface-solid">
     <view class="search-box">
       <image class="search-icon" src="/assert/icon/search.png" mode="aspectFit"></image>
-      <input class="search-input" placeholder="搜索动态" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" value="{{searchKeyword}}"/>
+      <input class="search-input" placeholder="搜索瞬间" placeholder-class="search-placeholder" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" value="{{searchKeyword}}"/>
       <view class="search-btn" bindtap="onSearch" wx:if="{{searchKeyword}}">搜索</view>
     </view>
   </view>
   
   <!-- 发布按钮 -->
   <view class="publish-btn" bindtap="showPublishModal">
-    <image class="publish-icon" src="/assert/icon/add.png" mode="aspectFit"></image>
+    <image class="publish-icon" src="/assert/icon/add_white.png" mode="aspectFit"></image>
+    <text class="publish-btn-text">发布瞬间</text>
   </view>
   
   <!-- 动态列表 -->
   <scroll-view class="moments-list" scroll-y="true" bindscrolltolower="loadMoreMoments" refresher-enabled="true" refresher-triggered="{{isRefreshing}}" bindrefresherrefresh="refreshMoments">
     <block wx:if="{{moments.length > 0}}">
-      <view class="moment-item" wx:for="{{moments}}" wx:key="_id">
+      <view class="moment-item page-section surface-solid" wx:for="{{moments}}" wx:key="_id">
         <!-- 用户信息 -->
         <view class="moment-header">
           <image class="avatar" src="{{item.userInfo.avatarUrl}}" mode="aspectFill"></image>
@@ -96,7 +97,8 @@
     <!-- 空状态 -->
     <view class="empty-state" wx:if="{{moments.length === 0 && !isLoading}}">
       <image class="empty-icon" src="/assert/icon/empty.png" mode="aspectFit"></image>
-      <text class="empty-text">暂无动态，快来发布第一条吧~</text>
+      <text class="empty-text">还没有记录瞬间</text>
+      <text class="empty-description">分享一张照片或一句此刻的心情吧</text>
     </view>
     
     <!-- 加载状态 -->
@@ -109,13 +111,16 @@
     <view class="load-all" wx:if="{{loadAll && moments.length > 0}}">
       <text class="load-all-text">已经到底啦~</text>
     </view>
+
+    <!-- 内容避让浮空发布按钮与自定义 tabBar，不压缩 scroll-view 可视高度 -->
+    <view class="moments-bottom-spacer"></view>
   </scroll-view>
   
   <!-- 评论输入框 (固定在底部) -->
   <view class="comment-input-container" wx:if="{{showCommentInput}}">
-    <input class="comment-input" placeholder="说点什么..." focus="{{showCommentInput}}" confirm-type="send" bindconfirm="submitComment" value="{{commentContent}}" bindinput="onCommentInput"/>
-    <view class="send-btn" bindtap="hideCommentInput">取消</view>
-    <view class="send-btn" bindtap="submitComment">发送</view>
+    <input class="comment-input" placeholder="说点什么..." placeholder-class="comment-placeholder" focus="{{showCommentInput}}" confirm-type="send" bindconfirm="submitComment" value="{{commentContent}}" bindinput="onCommentInput"/>
+    <view class="send-btn cancel-comment-btn" bindtap="hideCommentInput">取消</view>
+    <view class="send-btn submit-comment-btn" bindtap="submitComment">发送</view>
   </view>
   
   <!-- 发布动态弹窗 -->
@@ -123,12 +128,12 @@
     <view class="publish-mask" bindtap="hidePublishModal"></view>
     <view class="publish-content">
       <view class="publish-header">
-        <text class="publish-title">发布动态</text>
+        <text class="publish-title">发布瞬间</text>
         <view class="close-btn" bindtap="hidePublishModal">×</view>
       </view>
       
       <view class="publish-body">
-        <textarea class="publish-textarea" placeholder="分享你的想法..." bindinput="onContentInput" value="{{newMoment.content}}" maxlength="500" auto-height></textarea>
+        <textarea class="publish-textarea" placeholder="分享你的想法..." placeholder-class="publish-placeholder" bindinput="onContentInput" value="{{newMoment.content}}" maxlength="500" auto-height></textarea>
         
         <view class="media-preview">
           <!-- 图片预览 -->

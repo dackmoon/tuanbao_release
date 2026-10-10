@@ -1,5 +1,7 @@
 {
   "navigationBarTitleText": "日程安排",
+  "navigationBarBackgroundColor": "#fff6ee",
+  "backgroundTextStyle": "dark",
   "enablePullDownRefresh": true,
-  "backgroundColor": "#f7f8fa"
+  "backgroundColor": "#fdf9f6"
 }

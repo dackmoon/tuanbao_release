@@ -1,5 +1,7 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "编辑动态",
-  "backgroundColor": "#f7f7f7"
+  "navigationBarTitleText": "编辑瞬间",
+  "navigationBarBackgroundColor": "#fff6ee",
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#fdf9f6"
 } 

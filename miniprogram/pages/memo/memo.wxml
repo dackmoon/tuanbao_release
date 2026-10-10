@@ -1,20 +1,21 @@
 <!--pages/memo/memo.wxml-->
-<view class="memo-container">
+<view class="memo-container page-shell">
   <!-- 页面头部 -->
-  <view class="memo-header">
+  <view class="memo-header page-section surface-solid">
     <!-- 搜索框 -->
     <view class="search-container">
       <view class="search-box">
         <input 
           class="search-input" 
           placeholder="搜索备忘录" 
+          placeholder-class="search-placeholder"
           value="{{searchValue}}"
           bindinput="onSearchInput"
           confirm-type="search"
           bindconfirm="performSearch"
         />
         <view class="search-btn" bindtap="performSearch">
-          <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+          <image class="search-icon" src="/assert/icon/search.png" mode="aspectFit"></image>
         </view>
       </view>
     </view>
@@ -28,16 +29,16 @@
   <!-- 备忘录列表 -->
   <scroll-view class="memo-list" scroll-y="true" enhanced="true">
     <view wx:if="{{memoList.length === 0}}" class="empty-state">
-      <view class="empty-icon">📝</view>
+      <image class="empty-icon" src="/assert/icon/empty.png" mode="aspectFit"></image>
       <view class="empty-text">暂无备忘录</view>
-      <view class="empty-hint">点击右下角 + 号添加第一个备忘录</view>
+      <view class="empty-hint">点击右下角添加第一条备忘录</view>
     </view>
     
     <view wx:else>
       <view 
         wx:for="{{memoList}}" 
         wx:key="_id" 
-        class="memo-item {{isEditMode ? 'edit-mode' : ''}} {{item.isSelected ? 'selected' : ''}}"
+        class="memo-item page-section surface-solid {{isEditMode ? 'edit-mode' : ''}} {{item.isSelected ? 'selected' : ''}}"
         bindtap="{{isEditMode ? 'toggleMemoSelection' : 'navigateToEdit'}}"
         data-id="{{item._id}}"
       >
@@ -61,7 +62,7 @@
           
           <!-- 第二行：更新时间 -->
           <view class="memo-time-line">
-            <text class="memo-time">{{formatUpdateTime(item.updateTime)}}</text>
+            <text class="memo-time">{{item.formattedUpdateTime}}</text>
           </view>
           
           <!-- 第三行：内容预览 -->
@@ -72,10 +73,13 @@
         
         <!-- 右箭头（非编辑模式下显示） -->
         <view wx:if="{{!isEditMode}}" class="memo-arrow">
-          <text class="arrow-icon">›</text>
+          <view class="arrow-glyph"></view>
         </view>
       </view>
     </view>
+
+    <!-- 避让悬浮添加按钮或编辑模式底部操作栏，不压缩列表可视高度 -->
+    <view class="memo-bottom-spacer"></view>
   </scroll-view>
 
   <!-- 底部删除按钮（编辑模式下显示） -->
@@ -84,13 +88,12 @@
       class="delete-btn {{selectedMemos.length === 0 ? 'disabled' : ''}}"
       bindtap="deleteSelectedMemos"
     >
-      <text class="delete-icon">🗑️</text>
       <text class="delete-text">删除 ({{selectedMemos.length}})</text>
     </view>
   </view>
 
   <!-- 悬浮添加按钮 -->
   <view wx:if="{{!isEditMode}}" class="add-btn" bindtap="navigateToAdd">
-    <text class="add-icon">+</text>
+    <image class="add-icon" src="/assert/icon/add_white.png" mode="aspectFit"></image>
   </view>
 </view>

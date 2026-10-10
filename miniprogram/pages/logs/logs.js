@@ -1,5 +1,17 @@
 // logs.js
-const util = require('../../utils/util.js')
+const padNumber = value => value.toString().padStart(2, '0')
+
+const formatTime = date => {
+  return [
+    date.getFullYear(),
+    padNumber(date.getMonth() + 1),
+    padNumber(date.getDate())
+  ].join('/') + ' ' + [
+    padNumber(date.getHours()),
+    padNumber(date.getMinutes()),
+    padNumber(date.getSeconds())
+  ].join(':')
+}
 
 Page({
   data: {
@@ -9,7 +21,7 @@ Page({
     this.setData({
       logs: (wx.getStorageSync('logs') || []).map(log => {
         return {
-          date: util.formatTime(new Date(log)),
+          date: formatTime(new Date(log)),
           timeStamp: log
         }
       })

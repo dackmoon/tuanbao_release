@@ -1,18 +1,28 @@
 <!--login.wxml-->
-<view class="container">
+<view class="login-page page-shell">
+  <view class="login-ambient login-ambient--top"></view>
+  <view class="login-ambient login-ambient--bottom"></view>
+
   <view class="login-header">
-    <image class="logo {{isEnlarged ? 'enlarged' : ''}}" src="/assert/icon/logo.png" mode="aspectFit" bindtap="toggleLogoSize"></image>
-    <view class="title">团宝儿的家园</view>
+    <view class="logo-frame {{isEnlarged ? 'enlarged' : ''}}" bindtap="toggleLogoSize">
+      <image class="logo" src="/assert/icon/family.png" mode="aspectFit"></image>
+    </view>
+    <text class="title">团宝儿的家园</text>
+    <text class="subtitle">记录陪伴、分享成长、珍藏每个家庭瞬间</text>
   </view>
   
-  <view class="login-card">
+  <view class="login-card page-section surface-solid">
+    <view class="login-card-heading">
+      <text class="login-card-title">欢迎回来</text>
+      <text class="login-card-caption">使用微信账号安全登录</text>
+    </view>
+
     <view class="privacy-notice">
       <text class="privacy-text">登录即代表您已阅读并同意</text>
       <text class="privacy-link" bindtap="showPrivacyPolicy">《用户隐私保护指引》</text>
     </view>
     
-    <button class="wechat-login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
-      <image class="wechat-icon" src="/assert/icon/wechat.png" mode="aspectFit"></image>
+    <button class="wechat-login-btn" bindtap="onWechatLogin">
       <text class="login-btn-text">微信一键登录</text>
     </button>
     

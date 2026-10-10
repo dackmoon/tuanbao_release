@@ -1,11 +1,12 @@
 <!--pages/record/edit/edit.wxml-->
-<view class="edit-container">
-  <view class="edit-header">
-    <text class="edit-title">编辑动态</text>
+<view class="edit-container page-shell">
+  <view class="edit-header page-section">
+    <text class="edit-title">编辑内容</text>
+    <text class="edit-caption">调整文字或重新选择要分享的媒体</text>
   </view>
   
-  <view class="edit-body">
-    <textarea class="edit-textarea" placeholder="分享你的想法..." bindinput="onContentInput" value="{{moment.content}}" maxlength="500" auto-height></textarea>
+  <view class="edit-body page-section surface-solid">
+    <textarea class="edit-textarea" placeholder="分享你的想法..." placeholder-class="edit-placeholder" bindinput="onContentInput" value="{{moment.content}}" maxlength="500" auto-height></textarea>
     
     <view class="media-preview">
       <!-- 图片预览 -->
@@ -35,7 +36,7 @@
     </view>
   </view>
   
-  <view class="edit-footer">
+  <view class="edit-footer page-section surface-solid">
     <button class="cancel-btn" bindtap="cancelEdit">取消</button>
     <button class="save-btn" bindtap="saveEdit" disabled="{{!moment.content && moment.images.length === 0 && !moment.video}}">保存</button>
   </view>

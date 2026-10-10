@@ -1,7 +1,7 @@
 <!--pages/record/detail/detail.wxml-->
-<view class="detail-container">
+<view class="detail-container page-shell">
   <!-- 动态内容 -->
-  <view class="moment-card">
+  <view class="moment-card page-section surface-solid">
     <!-- 用户信息 -->
     <view class="moment-header">
       <image class="avatar" src="{{moment.userInfo.avatarUrl}}" mode="aspectFill"></image>
@@ -67,9 +67,10 @@
   </view>
   
   <!-- 评论列表 -->
-  <view class="comments-container">
+  <view class="comments-container page-section surface-solid">
     <view class="comments-header">
       <text class="comments-title">全部评论 ({{moment.commentCount || 0}})</text>
+      <text class="comments-caption">一起留下此刻的回应</text>
     </view>
     
     <view class="comments-list" wx:if="{{moment.comments && moment.comments.length > 0}}">
@@ -84,7 +85,7 @@
           
           <!-- 删除评论按钮 (仅显示给评论发布者或动态发布者) -->
           <view class="delete-comment" wx:if="{{item.canDelete}}" catchtap="deleteComment" data-id="{{item._id}}">
-            <image class="delete-icon" src="/assert/icon/delete.png" mode="aspectFit"></image>
+            <text class="delete-icon">✕</text>
           </view>
         </view>
       </view>
@@ -92,14 +93,16 @@
     
     <!-- 空评论状态 -->
     <view class="empty-comments" wx:if="{{!moment.comments || moment.comments.length === 0}}">
-      <text class="empty-comments-text">暂无评论，快来发表第一条评论吧~</text>
+      <image class="empty-comments-icon" src="/assert/icon/comment.png" mode="aspectFit"></image>
+      <text class="empty-comments-text">还没有评论</text>
+      <text class="empty-comments-description">来留下第一条回应吧</text>
     </view>
   </view>
   
   <!-- 评论输入框 (固定在底部) -->
   <view class="comment-input-container" wx:if="{{showCommentInput}}">
-    <input class="comment-input" placeholder="说点什么..." focus="{{commentFocus}}" confirm-type="send" bindconfirm="submitComment" value="{{commentContent}}" bindinput="onCommentInput"/>
-    <view class="send-btn" bindtap="hideCommentInput">取消</view>
-    <view class="send-btn" bindtap="submitComment">发送</view>
+    <input class="comment-input" placeholder="说点什么..." placeholder-class="comment-placeholder" focus="{{commentFocus}}" confirm-type="send" bindconfirm="submitComment" value="{{commentContent}}" bindinput="onCommentInput"/>
+    <view class="send-btn cancel-comment-btn" bindtap="hideCommentInput">取消</view>
+    <view class="send-btn submit-comment-btn" bindtap="submitComment">发送</view>
   </view>
 </view> 

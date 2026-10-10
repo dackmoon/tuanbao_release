@@ -59,11 +59,15 @@ Page({
       success: res => {
         if (res.result.success) {
           // 处理时间格式并初始化选中状态
-          const memoList = res.result.data.map(memo => ({
-            ...memo,
-            updateTime: new Date(memo.updateTime),
-            isSelected: false // 初始化时都未选中
-          }))
+          const memoList = res.result.data.map(memo => {
+            const updateTime = new Date(memo.updateTime)
+            return {
+              ...memo,
+              updateTime,
+              formattedUpdateTime: this.formatUpdateTime(updateTime),
+              isSelected: false // 初始化时都未选中
+            }
+          })
           
           this.setData({
             memoList: memoList
@@ -141,11 +145,15 @@ Page({
       success: res => {
         if (res.result.success) {
           // 处理时间格式并初始化选中状态
-          const searchResults = res.result.data.map(memo => ({
-            ...memo,
-            updateTime: new Date(memo.updateTime),
-            isSelected: false // 搜索结果初始时都未选中
-          }))
+          const searchResults = res.result.data.map(memo => {
+            const updateTime = new Date(memo.updateTime)
+            return {
+              ...memo,
+              updateTime,
+              formattedUpdateTime: this.formatUpdateTime(updateTime),
+              isSelected: false // 搜索结果初始时都未选中
+            }
+          })
           
           this.setData({
             memoList: searchResults
@@ -322,6 +330,10 @@ Page({
    * 格式化更新时间
    */
   formatUpdateTime(date) {
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+      return '时间未知'
+    }
+
     const now = new Date()
     const diff = now - date
     const days = Math.floor(diff / (24 * 60 * 60 * 1000))

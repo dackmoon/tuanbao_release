@@ -1,4 +1,6 @@
 {
+  "navigationBarBackgroundColor": "#fff6ee",
+  "backgroundTextStyle": "dark",
   "usingComponents": {
   }
 }

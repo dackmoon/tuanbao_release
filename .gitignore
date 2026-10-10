@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# AI 协作工具的本地配置
+.claude/
+
+# 微信开发者工具的私有本地配置（保留跟踪 project.private.config.json 中的项目级设置，按需调整）
+# 若希望共享模拟器配置可注释掉下一行
+# project.private.config.json
+
+# 系统文件
+.DS_Store
+
+# 日志
+*.log
+
+# 备份产物
+*.zip

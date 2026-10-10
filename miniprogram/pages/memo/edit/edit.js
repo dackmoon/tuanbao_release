@@ -25,7 +25,8 @@ Page({
     showTagPicker: false,  // 是否显示标签选择器
     
     // 保存按钮状态
-    canSave: false
+    canSave: false,
+    isTitleEmpty: true
   },
 
   /**
@@ -181,10 +182,12 @@ Page({
    */
   validateForm() {
     const { title, selectedTag } = this.data
-    const canSave = title.trim() !== '' && selectedTag !== ''
+    const isTitleEmpty = title.trim() === ''
+    const canSave = !isTitleEmpty && selectedTag !== ''
     
     this.setData({
-      canSave
+      canSave,
+      isTitleEmpty
     })
   },
 

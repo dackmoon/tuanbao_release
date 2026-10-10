@@ -1,18 +1,19 @@
 <!--pages/memo/edit/edit.wxml-->
-<view class="edit-container">
+<view class="edit-container page-shell">
   <!-- 标题与标签行 -->
-  <view class="header-section">
+  <view class="header-section page-section surface-solid">
     <!-- 标题输入 -->
     <view class="title-input-container">
       <input 
         class="title-input" 
         placeholder="请输入标题" 
+        placeholder-class="input-placeholder"
         value="{{title}}"
         bindinput="onTitleInput"
         maxlength="50"
         focus="{{!isEdit}}"
       />
-      <view wx:if="{{title.trim() === ''}}" class="required-indicator">*</view>
+      <view wx:if="{{isTitleEmpty}}" class="required-indicator">*</view>
     </view>
     
     <!-- 标签选择 -->
@@ -23,17 +24,18 @@
           class="selected-tag {{selectedTag ? '' : 'tag-placeholder'}}" 
           style="{{selectedTagColor ? 'background-color: ' + selectedTagColor : ''}}"
         ></view>
-        <view class="selector-arrow">▼</view>
+        <view class="selector-arrow"></view>
         <view wx:if="{{selectedTag === ''}}" class="required-indicator">*</view>
       </view>
     </view>
   </view>
 
   <!-- 内容输入区域 -->
-  <view class="content-section">
+  <view class="content-section page-section surface-solid">
     <textarea 
       class="content-textarea"
       placeholder="请输入备忘录内容..."
+      placeholder-class="input-placeholder"
       value="{{content}}"
       bindinput="onContentInput"
       auto-height
@@ -43,7 +45,7 @@
   </view>
 
   <!-- 操作按钮 -->
-  <view class="action-buttons">
+  <view class="action-buttons page-section surface-solid">
     <view class="cancel-btn" bindtap="cancelEdit">
       <text class="btn-text">取消</text>
     </view>

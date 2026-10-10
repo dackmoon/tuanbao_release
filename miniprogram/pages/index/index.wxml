@@ -1,154 +1,217 @@
-<!-- 首页轮播图 -->
-<view class="swiper-container">
-  <swiper class="swiper" 
-    indicator-dots="{{true}}" 
-    autoplay="{{true}}" 
-    interval="{{3000}}" 
-    duration="{{500}}"
-    circular="{{true}}"
-    indicator-color="rgba(255, 255, 255, 0.6)"
-    indicator-active-color="#ffffff">
-    <swiper-item wx:for="{{swiperList}}" wx:key="id">
-      <view class="image-container image-position-{{item.id}}">
-        <image 
-          src="{{item.imageUrl}}" 
-          mode="aspectFill" 
-          class="swiper-image"
-          lazy-load="true">
-        </image>
-      </view>
-      <view class="swiper-title">{{item.title}}</view>
-    </swiper-item>
-  </swiper>
-</view>
+<view class="home-page page-shell">
+  <!-- 暖色环境光斑：必须位于快捷导航后方，让模糊产生真实视觉差异 -->
+  <view class="home-ambient home-ambient--nav"></view>
 
-<!-- 导航栏 -->
-<view class="nav-container">
-  <view class="nav-row">
-    <!-- 第一行导航 -->
-    <navigator url="/pages/schedule/schedule" open-type="switchTab" class="nav-item">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/schedule_selected.png"></image>
-      </view>
-      <text class="nav-text">日程</text>
-    </navigator>
-    <navigator url="/pages/record/record" open-type="switchTab" class="nav-item">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/record_selected.png"></image>
-      </view>
-      <text class="nav-text">瞬间</text>
-    </navigator>
-    <view class="nav-item" bindtap="showDeveloping">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/growth_selected.png"></image>
-      </view>
-      <text class="nav-text">成长数据</text>
-    </view>
-    <view class="nav-item" bindtap="showDeveloping">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/study_selected.png"></image>
-      </view>
-      <text class="nav-text">学习</text>
-    </view>
+  <!-- 首页轮播图 -->
+  <view class="swiper-container page-section">
+    <swiper
+      class="swiper"
+      indicator-dots="{{true}}"
+      autoplay="{{true}}"
+      interval="{{3000}}"
+      duration="{{500}}"
+      circular="{{true}}"
+      indicator-color="rgba(255, 255, 255, 0.6)"
+      indicator-active-color="#ffffff"
+    >
+      <swiper-item wx:for="{{swiperList}}" wx:key="id">
+        <view class="image-container image-position-{{item.id}}">
+          <image
+            src="{{item.imageUrl}}"
+            mode="aspectFill"
+            class="swiper-image"
+            lazy-load="true"
+          ></image>
+        </view>
+        <view class="swiper-title" wx:if="{{item.title}}">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
   </view>
-  
-  <view class="nav-row">
-    <!-- 第二行导航 -->
-    <view class="nav-item" bindtap="navigateToMemo">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/memo_selected.png"></image>
-      </view>
-      <text class="nav-text">备忘录</text>
-    </view>
-    <view class="nav-item" bindtap="showDeveloping">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/education_selected.png"></image>
-      </view>
-      <text class="nav-text">教育</text>
-    </view>
-    <view class="nav-item" bindtap="showDeveloping">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/finance_selected.png"></image>
-      </view>
-      <text class="nav-text">金融</text>
-    </view>
-    <view class="nav-item" bindtap="showDeveloping">
-      <view class="nav-icon-wrapper">
-        <image class="nav-icon" src="/assert/icon/tools_selected.png"></image>
-      </view>
-      <text class="nav-text">工具</text>
-    </view>
-  </view>
-</view>
 
-<!-- 近期行程提醒 -->
-<view class="upcoming-schedule-container" wx:if="{{upcomingSchedules.length > 0}}">
-  <view class="upcoming-header">
-    <text class="upcoming-title">近期行程提醒</text>
-    <navigator url="/pages/schedule/schedule" open-type="switchTab" class="view-more">查看更多</navigator>
-  </view>
-  <view class="upcoming-list">
-    <view class="upcoming-item" wx:for="{{upcomingSchedules}}" wx:key="id">
-      <view class="upcoming-date">
-        <text class="date-day">{{item.day}}</text>
-        <text class="date-month">{{item.month}}月</text>
-      </view>
-      <view class="upcoming-content">
-        <view class="upcoming-title">{{item.title}}</view>
-        <view class="upcoming-time">{{item.time}}</view>
-      </view>
-      <view class="upcoming-status {{item.isToday ? 'today' : ''}}">
-        {{item.isToday ? '今日' : '即将到来'}}
+  <!-- 常用功能：全页主要玻璃强调面板 -->
+  <view class="nav-container page-section surface-glass">
+    <view class="section-heading nav-heading">
+      <view class="section-heading-copy">
+        <text class="section-title">常用功能</text>
+        <text class="section-caption">陪伴成长的每一天</text>
       </view>
     </view>
-  </view>
-</view>
 
-<!-- AI对话助手 - 扁平简约风格 -->
-<view class="chat-container-flat">
-  <view class="chat-header">
-    <text class="chat-title">团宝儿的AI助手</text>
+    <view class="nav-grid">
+      <navigator url="/pages/schedule/schedule" open-type="switchTab" class="nav-item">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/schedule_selected.png"></image>
+        </view>
+        <text class="nav-text">日程</text>
+      </navigator>
+
+      <navigator url="/pages/record/record" open-type="switchTab" class="nav-item">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/record_selected.png"></image>
+        </view>
+        <text class="nav-text">瞬间</text>
+      </navigator>
+
+      <view class="nav-item nav-item--coming" bindtap="showDeveloping">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/growth_selected.png"></image>
+          <text class="nav-badge">开发中</text>
+        </view>
+        <text class="nav-text">成长数据</text>
+      </view>
+
+      <view class="nav-item nav-item--coming" bindtap="showDeveloping">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/study_selected.png"></image>
+          <text class="nav-badge">开发中</text>
+        </view>
+        <text class="nav-text">学习</text>
+      </view>
+
+      <view class="nav-item" bindtap="navigateToMemo">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/memo_selected.png"></image>
+        </view>
+        <text class="nav-text">备忘录</text>
+      </view>
+
+      <view class="nav-item nav-item--coming" bindtap="showDeveloping">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/education_selected.png"></image>
+          <text class="nav-badge">开发中</text>
+        </view>
+        <text class="nav-text">教育</text>
+      </view>
+
+      <view class="nav-item nav-item--coming" bindtap="showDeveloping">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/finance_selected.png"></image>
+          <text class="nav-badge">开发中</text>
+        </view>
+        <text class="nav-text">金融</text>
+      </view>
+
+      <view class="nav-item nav-item--coming" bindtap="showDeveloping">
+        <view class="nav-icon-wrapper surface-subtle">
+          <image class="nav-icon" src="/assert/icon/tools_selected.png"></image>
+          <text class="nav-badge">开发中</text>
+        </view>
+        <text class="nav-text">工具</text>
+      </view>
+    </view>
   </view>
-  
-  <scroll-view class="messages-area" scroll-y="true" scroll-with-animation="true" id="chat-container">
-    <!-- 欢迎消息 -->
-    <view class="welcome-container" wx:if="{{chatMessages.length === 0}}">
-      <image class="chat-avatar" src="{{botInfo.avatarUrl}}" mode="aspectFill"></image>
-      <view class="welcome-message">
-        <text>我是团宝儿的小助手，有什么我可以帮您的吗？</text>
+
+  <!-- 近期行程提醒 -->
+  <view class="upcoming-schedule-container page-section surface-solid">
+    <view class="section-heading upcoming-header">
+      <view class="section-heading-copy">
+        <text class="section-title">近期行程</text>
+        <text class="section-caption">未来 7 天的家庭安排</text>
+      </view>
+      <navigator url="/pages/schedule/schedule" open-type="switchTab" class="view-more">
+        查看全部
+      </navigator>
+    </view>
+
+    <scroll-view
+      class="upcoming-list"
+      wx:if="{{upcomingSchedules.length > 0}}"
+      scroll-y="{{upcomingSchedules.length > 3}}"
+      style="height: {{upcomingSchedules.length > 3 ? 336 : upcomingSchedules.length * 112}}rpx"
+    >
+      <view class="upcoming-item" wx:for="{{upcomingSchedules}}" wx:key="id">
+        <view class="upcoming-date surface-subtle">
+          <text class="date-day">{{item.day}}</text>
+          <text class="date-month">{{item.month}}月</text>
+        </view>
+        <view class="upcoming-content">
+          <text class="upcoming-item-title">{{item.title}}</text>
+          <text class="upcoming-time">{{item.time}}</text>
+        </view>
+        <text class="upcoming-status {{item.isToday ? 'today' : ''}}">
+          {{item.isToday ? '今日' : '即将到来'}}
+        </text>
+      </view>
+    </scroll-view>
+
+    <view class="schedule-state" wx:elif="{{scheduleLoadFailed}}">
+      <text class="state-title">暂时无法获取行程</text>
+      <text class="state-description">请检查网络后重新加载</text>
+      <view class="state-action" bindtap="getUpcomingSchedules">重新加载</view>
+    </view>
+
+    <view class="schedule-state" wx:else>
+      <image class="state-icon" src="/assert/icon/empty.png" mode="aspectFit"></image>
+      <text class="state-title">近期没有安排</text>
+      <text class="state-description">留一点空白，也是一种从容</text>
+    </view>
+  </view>
+
+  <!-- AI 对话助手 -->
+  <view class="chat-container-flat page-section surface-solid">
+    <view class="section-heading chat-header">
+      <view class="section-heading-copy">
+        <text class="section-title">团宝儿的 AI 助手</text>
+        <text class="section-caption">可以问我日程、记录与家庭小事</text>
+      </view>
+      <view class="assistant-status">
+        <view class="assistant-status-dot"></view>
+        <text>在线</text>
       </view>
     </view>
-    
-    <!-- 消息列表 -->
-    <view wx:for="{{chatMessages}}" wx:key="time" class="message-item {{item.type === 'user' ? 'user-message' : 'bot-message'}}">
-      <image class="chat-avatar" src="{{item.type === 'user' ? userInfo.avatarUrl : botInfo.avatarUrl}}" mode="aspectFill"></image>
-      <view class="message-content {{item.isError ? 'error' : ''}}">
-        <text>{{item.content}}</text>
+
+    <scroll-view class="messages-area" scroll-y="true" scroll-with-animation="true" scroll-into-view="{{chatScrollIntoView}}" id="chat-container">
+      <view class="welcome-container" wx:if="{{chatMessages.length === 0}}">
+        <image class="chat-avatar" src="{{botInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="welcome-message message-content">
+          <text>我是团宝儿的小助手，有什么我可以帮您的吗？</text>
+        </view>
       </view>
-    </view>
-    
-    <!-- 加载状态 -->
-    <view class="loading-container" wx:if="{{isLoading}}">
-      <image class="chat-avatar" src="{{botInfo.avatarUrl}}" mode="aspectFill"></image>
-      <view class="loading-dots">
-        <view class="dot"></view>
-        <view class="dot"></view>
-        <view class="dot"></view>
+
+      <view
+        wx:for="{{chatMessages}}"
+        wx:key="time"
+        class="message-item {{item.type === 'user' ? 'user-message' : 'bot-message'}}"
+      >
+        <image
+          class="chat-avatar"
+          src="{{item.type === 'user' ? userInfo.avatarUrl : botInfo.avatarUrl}}"
+          mode="aspectFill"
+        ></image>
+        <view class="message-content {{item.isError ? 'error' : ''}}">
+          <text>{{item.content}}</text>
+        </view>
       </view>
-    </view>
-  </scroll-view>
-  
-  <view class="input-area">
-    <input class="message-input" 
-           placeholder="发送消息..." 
-           value="{{inputMessage}}" 
-           bindinput="handleInputChange"
-           confirm-type="send"
-           bindconfirm="sendMessage"
-           disabled="{{isLoading}}"/>
-    <view class="send-btn {{inputMessage.trim() === '' || isLoading ? 'disabled' : ''}}" 
-          bindtap="sendMessage">
-      <text>发送</text>
+
+      <view class="loading-container" wx:if="{{isLoading}}">
+        <image class="chat-avatar" src="{{botInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="loading-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+
+      <view id="chat-bottom" class="chat-bottom-anchor"></view>
+    </scroll-view>
+
+    <view class="input-area">
+      <input
+        class="message-input"
+        placeholder="发送消息..."
+        placeholder-class="message-input-placeholder"
+        value="{{inputMessage}}"
+        bindinput="handleInputChange"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+        disabled="{{isLoading}}"
+      />
+      <view
+        class="send-btn {{!canSendMessage || isLoading ? 'disabled' : ''}}"
+        bindtap="sendMessage"
+      >
+        <text>发送</text>
+      </view>
     </view>
   </view>
 </view>

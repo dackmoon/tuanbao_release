@@ -1,4 +1,8 @@
 {
+  "navigationBarTitleText": "访问日志",
+  "navigationBarBackgroundColor": "#fff6ee",
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#fdf9f6",
   "usingComponents": {
   }
 }

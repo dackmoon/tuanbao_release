@@ -32,6 +32,10 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    // 同步自定义（浮空）tabBar 的选中态——custom tabBar 需各页自行同步
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 3 })
+    }
     this.updateUserInfo()
   },
 

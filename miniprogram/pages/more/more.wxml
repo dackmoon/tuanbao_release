@@ -1,34 +1,58 @@
 <!--pages/more/more.wxml-->
-<view class="container">
+<view class="more-container page-shell">
   <!-- 用户信息区域 -->
-  <view class="user-info-section" bindtap="handleUserInfoClick">
-    <image class="avatar" src="{{userInfo.avatarUrl || '/assert/icon/default-avatar.png'}}" mode="aspectFill"></image>
+  <view class="user-info-section page-section surface-solid" bindtap="handleUserInfoClick">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/assert/icon/parent.png'}}" mode="aspectFill"></image>
     <view class="user-details">
       <text class="nickname">{{userInfo.nickName || '未登录'}}</text>
-      <text class="welcome-text">欢迎来到团宝儿的家园~~</text>
+      <text class="welcome-text">欢迎来到团宝儿的家园</text>
     </view>
+    <text class="account-status">{{isLoggedIn ? '已登录' : '点击登录'}}</text>
+    <view class="menu-arrow"><view class="arrow-glyph"></view></view>
   </view>
   
   <!-- 菜单列表 -->
-  <view class="menu-list">
-    <view class="menu-item" hover-class="menu-item-hover" bindtap="handleMenuClick" data-id="profile">
+  <view class="menu-list page-section surface-solid">
+    <view class="menu-item" bindtap="handleMenuClick" data-id="profile">
+      <view class="menu-icon-tile surface-subtle">
+        <image class="menu-icon" src="/assert/icon/parent.png" mode="aspectFit"></image>
+      </view>
       <text class="menu-text">个人资料</text>
+      <view class="menu-arrow"><view class="arrow-glyph"></view></view>
     </view>
     
-    <view class="menu-item" hover-class="menu-item-hover" bindtap="handleMenuClick" data-id="settings">
+    <view class="menu-item" bindtap="handleMenuClick" data-id="settings">
+      <view class="menu-icon-tile surface-subtle">
+        <image class="menu-icon" src="/assert/icon/tools_selected.png" mode="aspectFit"></image>
+      </view>
       <text class="menu-text">设置</text>
+      <text class="menu-badge">开发中</text>
+      <view class="menu-arrow"><view class="arrow-glyph"></view></view>
     </view>
     
-    <view class="menu-item" hover-class="menu-item-hover" bindtap="handleMenuClick" data-id="feedback">
+    <view class="menu-item" bindtap="handleMenuClick" data-id="feedback">
+      <view class="menu-icon-tile surface-subtle">
+        <image class="menu-icon" src="/assert/icon/comment.png" mode="aspectFit"></image>
+      </view>
       <text class="menu-text">意见反馈</text>
+      <text class="menu-badge">开发中</text>
+      <view class="menu-arrow"><view class="arrow-glyph"></view></view>
     </view>
     
-    <view class="menu-item" hover-class="menu-item-hover" bindtap="handleMenuClick" data-id="about">
+    <view class="menu-item" bindtap="handleMenuClick" data-id="about">
+      <view class="menu-icon-tile surface-subtle">
+        <image class="menu-icon" src="/assert/icon/family.png" mode="aspectFit"></image>
+      </view>
       <text class="menu-text">关于我们</text>
+      <text class="menu-badge">开发中</text>
+      <view class="menu-arrow"><view class="arrow-glyph"></view></view>
     </view>
     
     <!-- 退出账号按钮 -->
-    <view class="menu-item logout-item" hover-class="logout-item-hover" bindtap="logout">
+    <view class="menu-item logout-item" bindtap="logout">
+      <view class="menu-icon-tile logout-icon-tile">
+        <image class="menu-icon" src="/assert/icon/more_selected.png" mode="aspectFit"></image>
+      </view>
       <text class="menu-text logout-text">退出账号</text>
     </view>
   </view>
@@ -43,7 +67,10 @@
     <view class="profile-mask" bindtap="hideProfileModal"></view>
     <view class="profile-content">
       <view class="profile-header">
-        <text class="profile-title">修改个人资料</text>
+        <view class="profile-heading">
+          <text class="profile-title">修改个人资料</text>
+          <text class="profile-caption">更新头像和家庭昵称</text>
+        </view>
         <view class="close-btn" bindtap="hideProfileModal">×</view>
       </view>
       
@@ -51,7 +78,7 @@
         <!-- 头像选择 -->
         <view class="avatar-section">
           <view class="avatar-wrapper" bindtap="chooseImage">
-            <image class="modal-avatar" src="{{tempUserInfo.avatarUrl}}"></image>
+            <image class="modal-avatar" src="{{tempUserInfo.avatarUrl || '/assert/icon/parent.png'}}" mode="aspectFill"></image>
             <view class="avatar-hint">点击修改头像</view>
           </view>
         </view>
@@ -59,7 +86,7 @@
         <!-- 昵称输入 -->
         <view class="nickname-section">
           <text class="section-title">昵称</text>
-          <input class="nickname-input" placeholder="请输入昵称" bindinput="onInputNickname" value="{{tempUserInfo.nickName}}" />
+          <input class="nickname-input" placeholder="请输入昵称" placeholder-class="nickname-placeholder" bindinput="onInputNickname" value="{{tempUserInfo.nickName}}" />
         </view>
       </view>
       

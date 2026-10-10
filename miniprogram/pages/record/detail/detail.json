@@ -1,6 +1,8 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "动态详情",
+  "navigationBarTitleText": "瞬间详情",
+  "navigationBarBackgroundColor": "#fff6ee",
+  "backgroundTextStyle": "dark",
   "enablePullDownRefresh": true,
-  "backgroundColor": "#f7f7f7"
+  "backgroundColor": "#fdf9f6"
 } 

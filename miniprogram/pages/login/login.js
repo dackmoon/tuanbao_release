@@ -35,86 +35,65 @@ Page({
     })
   },
   
-  // 处理用户授权结果
-  onGetUserInfo(e) {
-    console.log('授权结果:', e.detail)
-    
-    if (e.detail.userInfo) {
-      // 用户同意授权
-      wx.showLoading({
-        title: '登录中...',
-      })
-      
-      // 获取微信用户信息
-      const wxUserInfo = {
-        avatarUrl: e.detail.userInfo.avatarUrl || defaultAvatarUrl,
-        nickName: e.detail.userInfo.nickName || '微信用户'
-      }
-      
-      // 调用云函数获取用户信息
-      wx.cloud.callFunction({
-        name: 'getUserInfo',
-        data: {
-          // 不传递任何参数，云函数会通过openid查询用户
-        },
-        success: res => {
-          console.log('获取用户信息成功:', res)
-          
-          let userInfo = wxUserInfo;
-          let isNewUser = true;
-          let userId = null;
-          
-          // 如果云数据库中有用户信息，则使用数据库中的信息
-          if (res.result && res.result.success && res.result.userInfo) {
-            userInfo = res.result.userInfo;
-            isNewUser = false;
-            userId = res.result.userInfo._id;
-          }
-          
-          // 保存用户信息到本地
-          wx.setStorageSync('userInfo', userInfo);
-          if (userId) {
-            wx.setStorageSync('userId', userId);
-          }
-          
-          // 更新全局数据
-          const app = getApp();
-          app.globalData.userInfo = userInfo;
-          app.globalData.isLoggedIn = true;
-          if (userId) {
-            app.globalData.userId = userId;
-          }
-          
-          // 如果是新用户，则保存微信的用户信息到云数据库
-          if (isNewUser) {
-            this.saveUserInfoToCloud(wxUserInfo);
-          } else {
-            wx.hideLoading();
-            wx.showToast({
-              title: '登录成功',
-              icon: 'success',
-              duration: 1500
-            });
-            
-            // 延迟返回，让用户看到成功提示
-            setTimeout(() => {
-              this.navigateBack();
-            }, 1500);
-          }
-        },
-        fail: err => {
-          console.error('获取用户信息失败:', err);
-          // 获取失败时，使用微信的用户信息
-          this.saveUserInfoToCloud(wxUserInfo);
-        }
-      });
-    } else {
-      // 用户拒绝授权
-      wx.showToast({
-        title: '您已拒绝授权',
-        icon: 'none'
-      });
+  // 微信登录：云函数通过 OPENID 查询账号；头像和昵称可在“更多”页完善
+  onWechatLogin() {
+    wx.showLoading({
+      title: '登录中...'
+    })
+
+    const defaultUserInfo = {
+      avatarUrl: defaultAvatarUrl,
+      nickName: '微信用户'
     }
+
+    wx.cloud.callFunction({
+      name: 'getUserInfo',
+      data: {},
+      success: res => {
+        console.log('获取用户信息成功:', res)
+
+        let userInfo = defaultUserInfo
+        let isNewUser = true
+        let userId = null
+
+        if (res.result && res.result.success && res.result.userInfo) {
+          userInfo = res.result.userInfo
+          isNewUser = false
+          userId = res.result.userInfo._id
+        }
+
+        wx.setStorageSync('userInfo', userInfo)
+        if (userId) {
+          wx.setStorageSync('userId', userId)
+        }
+
+        const app = getApp()
+        app.globalData.userInfo = userInfo
+        app.globalData.isLoggedIn = true
+        if (userId) {
+          app.globalData.userId = userId
+        }
+
+        if (isNewUser) {
+          this.saveUserInfoToCloud(defaultUserInfo)
+        } else {
+          wx.hideLoading()
+          wx.showToast({
+            title: '登录成功',
+            icon: 'success',
+            duration: 1500
+          })
+
+          setTimeout(() => {
+            this.navigateBack()
+          }, 1500)
+        }
+      },
+      fail: err => {
+        console.error('获取用户信息失败:', err)
+        this.saveUserInfoToCloud(defaultUserInfo)
+      }
+    })
   },
   
   // 保存用户信息到云数据库

@@ -18,8 +18,9 @@
     "navigationBarBackgroundColor": "#ffffff"
   },
   "tabBar": {
-    "color": "#8a8a8a",
-    "selectedColor": "#1296db",
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#c45108",
     "backgroundColor": "#ffffff",
     "borderStyle": "black",
     "list": [

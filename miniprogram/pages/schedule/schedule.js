@@ -13,8 +13,6 @@ Page({
     days: [],
     dayEvents: [],
     showAddOptions: false,
-    showYearMonthPicker: false,
-    yearRange: [],
     yearArray: [],
     monthArray: [],
     yearIndex: 10, // 默认选中当前年份
@@ -802,6 +800,10 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    // 同步自定义（浮空）tabBar 的选中态——custom tabBar 需各页自行同步
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 1 })
+    }
     // 每次显示页面时重新加载数据
     this.loadEventsFromCloud();
   },
@@ -938,45 +940,6 @@ Page({
         }
       }
     });
-  },
-
-  // 点击年月标题，显示选择器
-  showYearMonthSelector() {
-    this.setData({
-      showYearMonthPicker: true
-    });
-  },
-
-  // 关闭年月选择器
-  closeYearMonthSelector() {
-    this.setData({
-      showYearMonthPicker: false
-    });
-  },
-
-  // 选择年份
-  selectYear(e) {
-    const year = parseInt(e.currentTarget.dataset.year);
-    this.setData({
-      year: year
-    });
-    
-    // 重新加载该月份的数据
-    this.loadEventsFromCloud(year, this.data.month);
-    this.generateCalendar(year, this.data.month);
-  },
-
-  // 选择月份
-  selectMonth(e) {
-    const month = parseInt(e.currentTarget.dataset.month);
-    this.setData({
-      month: month,
-      showYearMonthPicker: false
-    });
-    
-    // 重新加载该月份的数据
-    this.loadEventsFromCloud(this.data.year, month);
-    this.generateCalendar(this.data.year, month);
   },
 
   // 设置今天

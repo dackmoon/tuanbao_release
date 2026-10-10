@@ -1,12 +1,16 @@
-<view class="schedule-container">
+<view class="schedule-container page-shell">
   <!-- 顶部日历选择器 -->
-  <view class="calendar-header">
+  <view class="calendar-header page-section surface-solid">
     <view class="month-selector">
-      <view class="arrow" bindtap="prevMonth">〈</view>
+      <view class="arrow arrow--prev" bindtap="prevMonth" aria-role="button" aria-label="上一个月">
+        <view class="arrow-glyph"></view>
+      </view>
       <picker mode="multiSelector" bindchange="bindDateChange" value="{{[yearIndex, monthIndex]}}" range="{{[yearArray, monthArray]}}">
         <view class="current-month">{{year}}年{{month}}月</view>
       </picker>
-      <view class="arrow" bindtap="nextMonth">〉</view>
+      <view class="arrow arrow--next" bindtap="nextMonth" aria-role="button" aria-label="下一个月">
+        <view class="arrow-glyph"></view>
+      </view>
     </view>
     
     <!-- 星期指示器 -->
@@ -29,8 +33,14 @@
   </view>
   
   <!-- 日程列表 -->
-  <view class="events-container">
-    <view class="date-title">{{selectedDate}}</view>
+  <view class="events-container page-section surface-solid">
+    <view class="events-heading">
+      <view class="events-heading-copy">
+        <text class="date-title">{{selectedDate}}</text>
+        <text class="date-caption">当天的家庭安排</text>
+      </view>
+      <text class="event-count">{{dayEvents.length}} 项</text>
+    </view>
     
     <block wx:if="{{dayEvents.length > 0}}">
       <view class="event-list">
@@ -58,70 +68,34 @@
     </block>
     
     <view class="empty-tip" wx:else>
-      <image class="empty-image"></image>
-      <view class="empty-text">今天还没有安排哦~</view>
+      <image class="empty-image" src="/assert/icon/empty.png" mode="aspectFit"></image>
+      <view class="empty-text">今天还没有安排</view>
+      <view class="empty-description">点击下方“添加日程”记录新的计划</view>
     </view>
     
     <!-- 按钮组 -->
     <view class="btn-group">
       <!-- 任务管理按钮 -->
       <view class="task-mgmt-btn" bindtap="showTaskManagement">
-        <view class="task-mgmt-icon">☰</view>
+        <image class="task-mgmt-icon" src="/assert/icon/tools_selected.png" mode="aspectFit"></image>
         <view class="task-mgmt-text">任务管理</view>
       </view>
       
       <!-- 添加按钮 -->
       <view class="add-btn" bindtap="showAddOptions">
-        <view class="add-icon">+</view>
+        <image class="add-icon" src="/assert/icon/add_white.png" mode="aspectFit"></image>
         <view class="add-text">添加日程</view>
       </view>
     </view>
   </view>
   
-  <!-- 年月选择器弹窗 -->
-  <view class="year-month-picker" wx:if="{{showYearMonthPicker}}">
-    <view class="picker-mask" bindtap="closeYearMonthSelector"></view>
-    <view class="picker-content">
-      <view class="picker-header">
-        <view class="picker-title">选择年月</view>
-        <view class="picker-close" bindtap="closeYearMonthSelector">×</view>
-      </view>
-      
-      <view class="year-selector">
-        <view class="selector-title">年份</view>
-        <scroll-view scroll-y class="year-list">
-          <view class="year-item {{item === year ? 'active' : ''}}" 
-                wx:for="{{yearRange}}" 
-                wx:key="*this"
-                bindtap="selectYear"
-                data-year="{{item}}">
-            {{item}}
-          </view>
-        </scroll-view>
-      </view>
-      
-      <view class="month-selector-list">
-        <view class="selector-title">月份</view>
-        <view class="month-list">
-          <view class="month-item {{index + 1 === month ? 'active' : ''}}" 
-                wx:for="{{12}}" 
-                wx:key="index"
-                bindtap="selectMonth"
-                data-month="{{index + 1}}">
-            {{index + 1}}月
-          </view>
-        </view>
-      </view>
-    </view>
-  </view>
-
   <!-- 新的统一添加日程弹窗 -->
   <view class="schedule-mask" wx:if="{{showAddOptions}}" bindtap="hideAddOptions" catchtouchmove="stopPropagation">
     <view class="schedule-modal-container" catchtap="stopPropagation" catchtouchmove="stopPropagation">
       <!-- 弹窗头部 -->
       <view class="schedule-header">
         <view class="schedule-title">
-          <text class="title-icon">📅</text>
+          <image class="title-icon" src="/assert/icon/schedule_selected.png" mode="aspectFit"></image>
           <text class="title-text">{{editingEventId ? '编辑日程' : '添加日程'}}</text>
         </view>
         <view class="schedule-close" bindtap="hideAddOptions">×</view>
@@ -132,13 +106,13 @@
         <!-- 主题输入 -->
         <view class="form-section">
           <view class="section-header">
-            <text class="section-icon">✏️</text>
             <text class="section-title">主题</text>
             <text class="required-mark">*</text>
           </view>
           <input 
             class="form-input" 
             placeholder="请输入日程标题" 
+            placeholder-class="form-placeholder"
             bindinput="onScheduleTitleInput" 
             value="{{scheduleTitle}}"
             maxlength="50"
@@ -148,7 +122,6 @@
         <!-- 时间选择 -->
         <view class="form-section">
           <view class="section-header">
-            <text class="section-icon">⏰</text>
             <text class="section-title">时间</text>
           </view>
           
@@ -189,7 +162,6 @@
         <!-- 重复选择 -->
         <view class="form-section">
           <view class="section-header">
-            <text class="section-icon">🔄</text>
             <text class="section-title">重复</text>
           </view>
           <view class="repeat-options">
@@ -222,12 +194,12 @@
         <!-- 描述输入 -->
         <view class="form-section">
           <view class="section-header">
-            <text class="section-icon">📝</text>
             <text class="section-title">描述</text>
           </view>
           <textarea 
             class="form-textarea" 
             placeholder="添加日程描述（可选）" 
+            placeholder-class="form-placeholder"
             bindinput="onScheduleDescInput" 
             value="{{scheduleDescription}}"
             maxlength="200"
@@ -286,7 +258,7 @@
         
         <!-- 空状态 -->
         <view class="task-empty" wx:else>
-          <view class="task-empty-icon">□</view>
+          <image class="task-empty-icon" src="/assert/icon/empty.png" mode="aspectFit"></image>
           <view class="task-empty-text">暂无任务</view>
           <view class="task-empty-desc">点击下方"添加日程"创建您的第一个任务</view>
         </view>

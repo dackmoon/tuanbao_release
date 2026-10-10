@@ -1,0 +1,60 @@
+/* custom-tab-bar/index.wxss
+   浮空胶囊导航栏。尺寸契约定义在 app.wxss 的 design tokens 里，改那里即可全局生效。 */
+
+.tabbar {
+  position: fixed;
+  left: var(--tabbar-side, 24rpx);
+  right: var(--tabbar-side, 24rpx);
+  bottom: calc(var(--tabbar-gap, 20rpx) + constant(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-gap, 20rpx) + env(safe-area-inset-bottom));
+  height: var(--tabbar-height, 108rpx);
+  box-sizing: border-box;
+  padding: 0 8rpx;
+  display: flex;
+  align-items: center;
+
+  background: var(--surface-glass-strong, rgba(255, 255, 255, 0.76));
+  border: 1rpx solid var(--glass-edge, rgba(219, 97, 15, 0.10));
+  border-radius: var(--radius-pill, 999rpx);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20rpx));
+  backdrop-filter: blur(var(--glass-blur, 20rpx));
+  /* 浮空层使用更明确的外投影，并保留顶部高光与底部暗线。 */
+  box-shadow:
+    var(--shadow-float, 0 14rpx 40rpx rgba(41, 41, 41, 0.12)),
+    var(--highlight-inset, inset 0 2rpx 0 rgba(255, 255, 255, 0.90)),
+    var(--lowlight-inset, inset 0 -1rpx 0 rgba(41, 41, 41, 0.06));
+  z-index: 999;
+}
+
+.tabbar-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+/* 按压反馈：轻缩放，比变色更接近原生手感 */
+.tabbar-item:active {
+  transform: scale(0.94);
+}
+
+.tabbar-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-bottom: 4rpx;
+}
+
+.tabbar-text {
+  font-size: var(--fs-xs, 22rpx);
+  line-height: 1;
+  color: var(--text-2, #666666);
+  transition: color 0.15s ease;
+}
+
+.tabbar-item.active .tabbar-text {
+  color: var(--brand-action, #c45108);
+  font-weight: 500;
+}

@@ -1,331 +1,332 @@
-/* pages/memo/memo.wxss */
 page {
-  background-color: #f2f2f7;
   height: 100vh;
+  background: var(--surface-page-end);
+  color: var(--text-1);
 }
 
 .memo-container {
+  display: flex;
   height: 100vh;
-  display: flex;
+  padding: 1rpx 0 0;
+  box-sizing: border-box;
   flex-direction: column;
+  overflow: hidden;
 }
 
-/* 页面头部 */
+/* 搜索与编辑入口 */
 .memo-header {
-  background-color: #ffffff;
-  padding: 20rpx 30rpx;
   display: flex;
+  margin-top: var(--section-gap);
+  padding: 12rpx;
+  border-radius: var(--radius-l);
+  flex-shrink: 0;
   align-items: center;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
-  z-index: 10;
 }
 
-/* 搜索区域 */
 .search-container {
+  min-width: 0;
+  margin-right: var(--sp-2);
   flex: 1;
-  margin-right: 20rpx;
 }
 
 .search-box {
   display: flex;
+  height: 72rpx;
+  padding-left: var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
   align-items: center;
-  background-color: #f2f2f7;
-  border-radius: 20rpx;
-  padding: 0 20rpx;
-  height: 70rpx;
 }
 
 .search-input {
+  min-width: 0;
+  height: 72rpx;
+  color: var(--text-1);
+  font-size: var(--fs-md);
   flex: 1;
-  font-size: 28rpx;
-  color: #333333;
-  height: 70rpx;
-  line-height: 70rpx;
 }
 
-.search-input::placeholder {
-  color: #999999;
+.search-placeholder {
+  color: var(--text-3);
 }
 
 .search-btn {
-  padding: 0 24rpx;
-  height: 60rpx;
   display: flex;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: var(--radius-pill);
   align-items: center;
   justify-content: center;
-  background-color: #f2f2f7;
-  border-radius: 8rpx;
-  margin-left: 10rpx;
-  font-size: 26rpx;
-  color: #666666;
-  transition: all 0.2s ease;
+  transition: background-color 150ms ease, transform 150ms ease;
 }
 
 .search-btn:active {
-  background-color: #e0e0e5;
-  transform: scale(0.98);
-}
-
-.search-btn:active .search-icon {
-  opacity: 1;
+  background: var(--surface-subtle);
+  transform: scale(0.96);
 }
 
 .search-icon {
-  width: 32rpx;
-  height: 32rpx;
-  opacity: 0.7;
-  transition: opacity 0.2s ease;
+  width: 34rpx;
+  height: 34rpx;
+  opacity: 0.72;
 }
 
-/* 编辑按钮 */
 .edit-btn {
-  padding: 10rpx 20rpx;
-  background-color: #007AFF;
-  border-radius: 15rpx;
-  min-width: 80rpx;
-  text-align: center;
+  display: flex;
+  min-width: 92rpx;
+  height: 68rpx;
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--brand-action);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  transition: transform 150ms ease;
+}
+
+.edit-btn:active {
+  transform: scale(0.96);
 }
 
 .edit-text {
   color: #ffffff;
-  font-size: 28rpx;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
 /* 备忘录列表 */
 .memo-list {
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  box-sizing: border-box;
   flex: 1;
-  padding: 0; /* 移除所有padding，让第一项贴合上边沿 */
-  padding-bottom: 140rpx; /* 为悬浮按钮留空间 */
 }
 
-/* 空状态 */
+.memo-bottom-spacer {
+  height: calc(132rpx + env(safe-area-inset-bottom));
+}
+
 .empty-state {
   display: flex;
+  min-height: 600rpx;
+  padding: var(--sp-4);
+  box-sizing: border-box;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 200rpx 0; /* 贴合屏幕两侧 */
+  text-align: center;
 }
 
 .empty-icon {
-  font-size: 120rpx;
-  margin-bottom: 30rpx;
-  opacity: 0.6;
+  width: 128rpx;
+  height: 128rpx;
+  margin-bottom: var(--sp-3);
+  opacity: 0.72;
 }
 
 .empty-text {
-  font-size: 36rpx;
-  color: #666666;
-  margin-bottom: 10rpx;
-  font-weight: 500;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
 }
 
 .empty-hint {
-  font-size: 28rpx;
-  color: #999999;
-  text-align: center;
+  margin-top: var(--sp-1);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
-/* 备忘录列表项 */
 .memo-item {
-  background-color: #ffffff;
-  margin: 0; /* 完全贴合屏幕两侧 */
-  padding: 30rpx;
-  display: flex;
-  align-items: flex-start; /* 顶部对齐，适应多行内容 */
-  border-bottom: 1rpx solid #f0f0f0; /* 添加分隔线 */
-  transition: all 0.2s ease;
   position: relative;
-}
-
-/* 第一个列表项 */
-.memo-item:first-child {
-  border-top: 1rpx solid #f0f0f0; /* 第一项添加顶部边框 */
-}
-
-/* 最后一个列表项 */
-.memo-item:last-child {
-  border-bottom: none; /* 移除最后一项的底部边框 */
-}
-
-.memo-item.edit-mode {
-  padding-left: 20rpx;
-}
-
-.memo-item.selected {
-  background-color: #E3F2FD !important;
-  border-left: 6rpx solid #007AFF !important; /* 添加左侧蓝色边框表示选中 */
-  box-shadow: 0 4rpx 20rpx rgba(33, 150, 243, 0.3) !important;
+  display: flex;
+  min-height: 164rpx;
+  padding: var(--sp-3);
+  border: 1rpx solid transparent;
+  border-radius: var(--radius-l);
+  box-sizing: border-box;
+  align-items: flex-start;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .memo-item:active {
-  background-color: #f8f8f8;
+  transform: scale(0.99);
 }
 
-/* 选择框 */
+.memo-item.selected {
+  border-color: var(--glass-edge);
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-glass);
+}
+
 .memo-checkbox {
-  margin-right: 20rpx;
-  margin-top: 8rpx; /* 微调对齐位置 */
+  margin: 4rpx var(--sp-2) 0 0;
+  flex-shrink: 0;
 }
 
 .checkbox {
+  display: flex;
   width: 44rpx;
   height: 44rpx;
-  border: 3rpx solid #CCCCCC;
-  border-radius: 50%;
-  display: flex;
+  border: 2rpx solid var(--disabled);
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .checkbox.checked {
-  background-color: #007AFF !important;
-  border-color: #007AFF !important;
-  transform: scale(1.1);
+  border-color: var(--brand-action);
+  background: var(--brand-action);
+  transform: scale(1.06);
 }
 
 .check-icon {
   color: #ffffff;
-  font-size: 24rpx;
-  font-weight: bold;
+  font-size: var(--fs-xs);
+  font-weight: 600;
 }
 
-/* 备忘录内容区域 */
 .memo-content {
+  min-width: 0;
   flex: 1;
-  align-self: flex-start;
 }
 
-/* 第一行：标签 + 标题 */
 .memo-header-line {
   display: flex;
+  margin-bottom: 10rpx;
   align-items: center;
-  margin-bottom: 15rpx;
 }
 
-/* 圆形标签 */
 .memo-tag-circle {
-  width: 32rpx;
-  height: 32rpx;
-  border-radius: 50%;
-  margin-right: 20rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
-  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: var(--sp-2);
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2rpx 8rpx rgba(41, 41, 41, 0.12);
+  flex-shrink: 0;
 }
 
 .memo-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #000000;
-  flex: 1;
   overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* 第二行：更新时间 */
 .memo-time-line {
-  margin-bottom: 10rpx;
+  margin-bottom: var(--sp-1);
 }
 
 .memo-time {
-  font-size: 24rpx;
-  color: #666666;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
 }
 
-/* 第三行：内容预览 */
 .memo-preview-line {
-  text-align: left;
+  min-width: 0;
 }
 
 .memo-preview {
-  font-size: 26rpx;
-  color: #888888;
-  line-height: 1.4;
   display: block;
   overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* 右箭头 */
 .memo-arrow {
-  margin-left: 20rpx;
-  margin-top: 8rpx; /* 微调对齐位置 */
+  display: flex;
+  width: 48rpx;
+  height: 48rpx;
+  margin: 2rpx 0 0 var(--sp-2);
+  border-radius: var(--radius-m);
+  background: var(--bg-page);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
 }
 
-.arrow-icon {
-  font-size: 36rpx;
-  color: #CCCCCC;
-  font-weight: 300;
+.arrow-glyph {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 5rpx;
+  border-top: 3rpx solid var(--text-2);
+  border-right: 3rpx solid var(--text-2);
+  transform: rotate(45deg);
 }
 
-/* 底部操作按钮 */
+/* 编辑模式底部操作 */
 .bottom-actions {
   position: fixed;
+  right: 0;
   bottom: 0;
   left: 0;
-  right: 0;
-  background-color: #ffffff;
-  padding: 30rpx;
-  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.1);
   z-index: 20;
+  padding: var(--sp-2) var(--page-gutter) calc(var(--sp-2) + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--divider);
+  background: var(--surface-solid);
+  box-shadow: 0 -8rpx 28rpx rgba(41, 41, 41, 0.10);
 }
 
 .delete-btn {
   display: flex;
+  height: 80rpx;
+  border-radius: var(--radius-pill);
+  background: var(--danger);
+  color: #ffffff;
   align-items: center;
   justify-content: center;
-  background-color: #FF3B30;
-  color: #ffffff;
-  padding: 24rpx;
-  border-radius: 16rpx;
-  transition: all 0.2s ease;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.delete-btn:active {
+  transform: scale(0.98);
 }
 
 .delete-btn.disabled {
-  background-color: #CCCCCC;
-  opacity: 0.6;
-}
-
-.delete-icon {
-  font-size: 32rpx;
-  margin-right: 10rpx;
+  background: var(--disabled);
+  color: var(--text-1);
+  opacity: 0.7;
+  transform: none;
 }
 
 .delete-text {
-  font-size: 30rpx;
+  font-size: var(--fs-md);
   font-weight: 500;
 }
 
 /* 悬浮添加按钮 */
 .add-btn {
   position: fixed;
-  bottom: 60rpx;
-  right: 60rpx;
-  width: 120rpx;
-  height: 120rpx;
-  background-color: #007AFF;
-  border-radius: 60rpx;
+  right: var(--page-gutter);
+  bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  z-index: 30;
   display: flex;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: var(--radius-pill);
+  background: var(--brand-action);
+  box-shadow: var(--shadow-float);
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 24rpx rgba(0, 122, 255, 0.4);
-  z-index: 30;
-  transition: all 0.2s ease;
+  transition: transform 150ms ease, opacity 150ms ease;
 }
 
 .add-btn:active {
-  transform: scale(0.9);
-  box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.3);
+  opacity: 0.9;
+  transform: scale(0.96);
 }
 
 .add-icon {
-  color: #ffffff;
-  font-size: 48rpx;
-  font-weight: 300;
-  line-height: 1;
+  width: 40rpx;
+  height: 40rpx;
 }
