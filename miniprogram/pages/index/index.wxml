@@ -91,10 +91,9 @@
         <text class="nav-text">金融</text>
       </view>
 
-      <view class="nav-item nav-item--coming" bindtap="showDeveloping">
+      <view class="nav-item" bindtap="navigateToTools">
         <view class="nav-icon-wrapper surface-subtle">
           <image class="nav-icon" src="/assert/icon/tools_selected.png"></image>
-          <text class="nav-badge">开发中</text>
         </view>
         <text class="nav-text">工具</text>
       </view>

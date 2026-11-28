@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#030612",
+  "backgroundColor": "#030612",
+  "disableScroll": true,
+  "usingComponents": {}
+}

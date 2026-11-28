@@ -225,6 +225,13 @@ Page({
       url: '/pages/memo/memo'
     });
   },
+
+  // 导航到工具桌面页面
+  navigateToTools() {
+    wx.navigateTo({
+      url: '/subpackages/tools/pages/home/home'
+    });
+  },
   
   bindViewTap() {
     wx.navigateTo({

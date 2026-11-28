@@ -1,0 +1,603 @@
+page {
+  min-height: 100vh;
+  background: var(--surface-page-end);
+}
+
+.tools-page {
+  padding: 1rpx 0 calc(var(--sp-4) + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+/* 环境光斑：只服务于顶部轻玻璃 Widget */
+.tools-ambient {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: var(--radius-pill);
+}
+
+.tools-ambient--warm {
+  top: 120rpx;
+  right: -60rpx;
+  width: 340rpx;
+  height: 280rpx;
+  background: var(--brand);
+  opacity: 0.2;
+  transform: rotate(-16deg);
+}
+
+.tools-ambient--gold {
+  top: 240rpx;
+  left: -90rpx;
+  width: 280rpx;
+  height: 220rpx;
+  background: var(--warning);
+  opacity: 0.14;
+  transform: rotate(14deg);
+}
+
+/* 顶部栏 */
+.tools-header {
+  display: flex;
+  margin-top: var(--sp-3);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.tools-header-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.tools-date {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+
+.tools-title {
+  margin-top: 6rpx;
+  color: var(--text-1);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tools-count-pill {
+  padding: 10rpx 18rpx;
+  border-radius: var(--radius-pill);
+}
+
+.tools-count-text {
+  color: var(--brand-action);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* 顶部 iOS 风格精选轻玻璃小组件 */
+.featured-widget {
+  padding: var(--sp-3);
+  border-radius: var(--radius-l);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.featured-widget:active {
+  transform: scale(0.98);
+  opacity: 0.94;
+}
+
+.widget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.widget-copy {
+  display: flex;
+  min-width: 0;
+  margin-right: var(--sp-3);
+  flex: 1;
+  flex-direction: column;
+}
+
+.widget-eyebrow {
+  color: var(--brand-action);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.widget-title {
+  margin-top: var(--sp-1);
+  color: var(--text-1);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.widget-desc {
+  margin-top: 10rpx;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+/* 圣诞树深空艺术微缩卡片（内容级视觉配色） */
+.widget-preview {
+  position: relative;
+  width: 156rpx;
+  height: 156rpx;
+  border-radius: 34rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #163b4d 0%, #09162b 62%, #040814 100%);
+  box-shadow:
+    0 12rpx 28rpx rgba(9, 22, 43, 0.28),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.26);
+}
+
+.preview-star {
+  position: absolute;
+  top: 22rpx;
+  left: 50%;
+  width: 18rpx;
+  height: 18rpx;
+  margin-left: -9rpx;
+  border-radius: 4rpx;
+  background: #ffe48f;
+  transform: rotate(45deg);
+  box-shadow: 0 0 18rpx rgba(255, 228, 143, 0.95);
+}
+
+.preview-tree {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.preview-tree--top {
+  top: 38rpx;
+  margin-left: -24rpx;
+  border-width: 0 24rpx 34rpx 24rpx;
+  border-bottom-color: #34c38f;
+}
+
+.preview-tree--mid {
+  top: 60rpx;
+  margin-left: -34rpx;
+  border-width: 0 34rpx 42rpx 34rpx;
+  border-bottom-color: #1ea86f;
+}
+
+.preview-tree--bot {
+  top: 86rpx;
+  margin-left: -44rpx;
+  border-width: 0 44rpx 48rpx 44rpx;
+  border-bottom-color: #137a52;
+}
+
+.preview-spark {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: #ffd978;
+  box-shadow: 0 0 10rpx rgba(255, 217, 120, 0.9);
+}
+
+.preview-spark--a {
+  top: 72rpx;
+  left: 58rpx;
+  width: 8rpx;
+  height: 8rpx;
+}
+
+.preview-spark--b {
+  top: 98rpx;
+  right: 48rpx;
+  width: 10rpx;
+  height: 10rpx;
+  background: #ff99b8;
+}
+
+.preview-spark--c {
+  top: 44rpx;
+  right: 30rpx;
+  width: 6rpx;
+  height: 6rpx;
+  background: #93c5fd;
+}
+
+.widget-footer {
+  display: flex;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1rpx solid var(--glass-edge);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.widget-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.widget-tag {
+  padding: 6rpx 14rpx;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+}
+
+.widget-cta {
+  margin-left: var(--sp-2);
+  padding: 12rpx 24rpx;
+  border-radius: var(--radius-pill);
+  background: var(--brand-action);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* iPhone 主屏 4 列应用图标网格 */
+.apps-section {
+  margin-top: var(--sp-4);
+}
+
+.apps-section-header {
+  display: flex;
+  margin-bottom: var(--sp-3);
+  padding: 0 var(--sp-1);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.apps-section-title {
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.apps-section-hint {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
+.app-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.app-cell {
+  display: flex;
+  width: 25%;
+  margin-bottom: var(--sp-4);
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.app-cell:active {
+  transform: scale(0.92);
+  opacity: 0.88;
+}
+
+.app-cell--coming .app-icon {
+  opacity: 0.72;
+}
+
+.app-cell--coming .app-name {
+  color: var(--text-2);
+}
+
+/* iOS 超椭圆感 App 图标容器 */
+.app-icon {
+  position: relative;
+  display: flex;
+  width: 124rpx;
+  height: 124rpx;
+  border-radius: 30rpx;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12rpx 24rpx rgba(41, 41, 41, 0.14),
+    inset 0 2rpx 0 rgba(255, 255, 255, 0.32);
+}
+
+.app-icon-gloss {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 52%;
+  border-top-left-radius: 30rpx;
+  border-top-right-radius: 30rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* 各应用专属 iOS 图标配色（内容级独立应用标识） */
+.app-icon--tree {
+  background: linear-gradient(145deg, #0f2c3f 0%, #09182c 52%, #060e1f 100%);
+  box-shadow:
+    0 12rpx 26rpx rgba(9, 24, 44, 0.28),
+    inset 0 2rpx 0 rgba(255, 232, 168, 0.35);
+}
+
+.app-icon--book {
+  background: linear-gradient(145deg, #6366f1 0%, #4f46e5 55%, #3730a3 100%);
+}
+
+.app-icon--elevator {
+  background: linear-gradient(145deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+}
+
+.app-icon--memo {
+  background: linear-gradient(145deg, #ffab5e 0%, #ff8c42 58%, #e8732a 100%);
+}
+
+/* 1. 圣诞树图标几何图形 */
+.glyph-tree {
+  position: relative;
+  width: 84rpx;
+  height: 92rpx;
+}
+
+.glyph-tree-star {
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: -7rpx;
+  border-radius: 3rpx;
+  background: #ffe48f;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12rpx rgba(255, 228, 143, 0.95);
+}
+
+.glyph-tree-l1,
+.glyph-tree-l2,
+.glyph-tree-l3 {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.glyph-tree-l1 {
+  top: 18rpx;
+  margin-left: -18rpx;
+  border-width: 0 18rpx 26rpx 18rpx;
+  border-bottom-color: #4ade80;
+}
+
+.glyph-tree-l2 {
+  top: 34rpx;
+  margin-left: -26rpx;
+  border-width: 0 26rpx 30rpx 26rpx;
+  border-bottom-color: #22c55e;
+}
+
+.glyph-tree-l3 {
+  top: 52rpx;
+  margin-left: -34rpx;
+  border-width: 0 34rpx 30rpx 34rpx;
+  border-bottom-color: #15803d;
+}
+
+.glyph-tree-dot {
+  position: absolute;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: var(--radius-pill);
+}
+
+.glyph-tree-dot--1 {
+  top: 44rpx;
+  left: 30rpx;
+  background: #ffd978;
+}
+
+.glyph-tree-dot--2 {
+  top: 64rpx;
+  right: 26rpx;
+  background: #f472b6;
+}
+
+.glyph-tree-trunk {
+  position: absolute;
+  bottom: 2rpx;
+  left: 50%;
+  width: 12rpx;
+  height: 12rpx;
+  margin-left: -6rpx;
+  border-radius: 3rpx;
+  background: #d9a066;
+}
+
+/* 2. 立体书图标几何图形 */
+.glyph-book {
+  position: relative;
+  display: flex;
+  width: 68rpx;
+  height: 52rpx;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.glyph-book-left,
+.glyph-book-right {
+  width: 30rpx;
+  height: 44rpx;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.glyph-book-left {
+  border-radius: 6rpx 2rpx 2rpx 6rpx;
+  transform: skewY(8deg);
+  margin-right: 4rpx;
+}
+
+.glyph-book-right {
+  border-radius: 2rpx 6rpx 6rpx 2rpx;
+  transform: skewY(-8deg);
+  opacity: 0.82;
+}
+
+.glyph-book-spark {
+  position: absolute;
+  top: -8rpx;
+  left: 50%;
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: -7rpx;
+  border-radius: 3rpx;
+  background: #fde68a;
+  transform: rotate(45deg);
+}
+
+/* 3. 3D 电梯图标几何图形 */
+.glyph-elevator {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.glyph-elev-frame {
+  display: flex;
+  width: 44rpx;
+  height: 58rpx;
+  padding: 4rpx;
+  box-sizing: border-box;
+  border: 3rpx solid rgba(255, 255, 255, 0.92);
+  border-radius: 8rpx;
+  gap: 3rpx;
+}
+
+.glyph-elev-door {
+  flex: 1;
+  border-radius: 3rpx;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.glyph-elev-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.glyph-elev-up,
+.glyph-elev-down {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.glyph-elev-up {
+  border-width: 0 7rpx 10rpx 7rpx;
+  border-bottom-color: #ffffff;
+}
+
+.glyph-elev-down {
+  border-width: 10rpx 7rpx 0 7rpx;
+  border-top-color: rgba(255, 255, 255, 0.78);
+}
+
+/* 4. 家庭备忘录图标几何图形 */
+.glyph-memo {
+  width: 60rpx;
+  height: 66rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4rpx 10rpx rgba(196, 81, 8, 0.22);
+}
+
+.glyph-memo-top {
+  height: 18rpx;
+  background: #ffe0b8;
+}
+
+.glyph-memo-line {
+  height: 5rpx;
+  margin: 9rpx 10rpx 0;
+  border-radius: 4rpx;
+  background: #e6cbb3;
+}
+
+.glyph-memo-line--short {
+  width: 26rpx;
+}
+
+.glyph-memo-line--mid {
+  width: 34rpx;
+}
+
+/* 图标右上角角标 */
+.app-badge {
+  position: absolute;
+  top: -10rpx;
+  right: -14rpx;
+  padding: 4rpx 10rpx;
+  border-radius: var(--radius-pill);
+  background: var(--surface-solid);
+  box-shadow: 0 4rpx 12rpx rgba(41, 41, 41, 0.14);
+  color: var(--text-2);
+  font-size: 18rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.app-badge--live {
+  background: var(--brand-action);
+  color: #ffffff;
+}
+
+.app-name {
+  max-width: 152rpx;
+  margin-top: 14rpx;
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 底部实体提示栏 */
+.tools-footer-note {
+  display: flex;
+  margin-top: var(--sp-2);
+  padding: 20rpx var(--sp-3);
+  border-radius: var(--radius-m);
+  align-items: center;
+}
+
+.footer-note-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.footer-note-text {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}

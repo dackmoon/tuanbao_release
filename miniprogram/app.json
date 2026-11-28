@@ -11,6 +11,16 @@
     "pages/record/detail/detail",
     "pages/record/edit/edit"
   ],
+  "subpackages": [
+    {
+      "root": "subpackages/tools",
+      "name": "tools",
+      "pages": [
+        "pages/home/home",
+        "pages/christmas-tree/christmas-tree"
+      ]
+    }
+  ],
   "window": {
     "backgroundTextStyle":"light",
     "navigationBarTextStyle": "black",

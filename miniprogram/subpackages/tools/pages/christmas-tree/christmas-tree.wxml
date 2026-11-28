@@ -1,0 +1,166 @@
+<view class="scene-page">
+  <!-- 离屏 2D 辅助画布：用于高清采样与生成 Merry Christmas 柔光纹理 -->
+  <canvas
+    type="2d"
+    id="text-helper-canvas"
+    class="text-helper-canvas"
+  ></canvas>
+
+  <!-- 全屏原生 WebGL 画布 -->
+  <canvas
+    type="webgl"
+    id="christmas-canvas"
+    class="webgl-canvas"
+    disable-scroll="true"
+    bindtouchstart="onCanvasTouchStart"
+    bindtouchmove="onCanvasTouchMove"
+    bindtouchend="onCanvasTouchEnd"
+    bindtouchcancel="onCanvasTouchEnd"
+  ></canvas>
+
+  <!-- 启动加载提示 -->
+  <view class="loading-overlay" wx:if="{{isInitializing}}">
+    <view class="loading-orb"></view>
+    <text class="loading-text">正在点亮星愿粒子...</text>
+  </view>
+
+  <!-- WebGL 异常降级态 -->
+  <view class="error-overlay" wx:if="{{initError}}">
+    <text class="error-title">暂时无法启动 3D 场景</text>
+    <text class="error-desc">{{initError}}</text>
+    <view class="error-btn" bindtap="goBack">返回工具箱</view>
+  </view>
+
+  <!-- 顶部自定义安全区栏（精准对齐微信右上角胶囊） -->
+  <view
+    class="top-nav {{immersive ? 'ui-hidden' : ''}}"
+    style="padding-top: {{navTop}}px; height: {{navHeight}}px;"
+  >
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-arrow">‹</text>
+    </view>
+
+    <view class="brand-pill">
+      <view class="status-dot status-dot--{{currentMode}}"></view>
+      <text class="brand-title">星愿圣诞树</text>
+      <text class="brand-sep">·</text>
+      <text class="brand-status">{{statusText}}</text>
+    </view>
+  </view>
+
+  <!-- 首次交互轻引导（5 秒自动淡出） -->
+  <view
+    class="gesture-tip {{showTip && !immersive && !isInitializing ? '' : 'ui-hidden'}}"
+    style="top: {{navBottom + 14}}px;"
+  >
+    <text>单指旋转 · 双指缩放 · 双击复位 · 底部切换四种梦幻形态</text>
+  </view>
+
+  <!-- 右侧悬浮功能圆钮组（自动避让胶囊下方） -->
+  <view
+    class="side-tools {{immersive ? 'ui-hidden' : ''}}"
+    style="top: {{navBottom + 20}}px;"
+  >
+    <view class="tool-btn" bindtap="cycleTheme">
+      <view class="theme-dot" style="background: {{themeSwatch}};"></view>
+      <text class="tool-label">{{themeName}}</text>
+    </view>
+
+    <view class="tool-btn {{audioOn ? 'tool-btn--active' : ''}}" bindtap="toggleAudio">
+      <text class="tool-emoji">{{audioOn ? '🎵' : '🔇'}}</text>
+      <text class="tool-label">{{audioOn ? '播放中' : '音乐'}}</text>
+    </view>
+
+    <view class="tool-btn {{cameraOn ? 'tool-btn--active' : ''}}" bindtap="toggleCamera">
+      <text class="tool-emoji">{{cameraOn ? '🖐' : '📷'}}</text>
+      <text class="tool-label">{{cameraLoading ? '启动中' : (cameraOn ? '手势中' : '手势')}}</text>
+    </view>
+
+    <view class="tool-btn" bindtap="enterImmersive">
+      <text class="tool-emoji">✨</text>
+      <text class="tool-label">纯净</text>
+    </view>
+  </view>
+
+  <!-- 右下角摄像头手势画中画预览窗（开启手势后出现） -->
+  <view class="camera-pip {{immersive ? 'ui-hidden' : ''}}" wx:if="{{cameraOn}}">
+    <view class="pip-header">
+      <view class="pip-title-wrap">
+        <view class="pip-rec-dot"></view>
+        <text class="pip-title">手势捕捉</text>
+      </view>
+      <text class="pip-state">{{gestureLabel}}</text>
+    </view>
+
+    <view class="pip-stage">
+      <camera
+        class="pip-camera"
+        device-position="front"
+        flash="off"
+        resolution="low"
+        frame-size="small"
+        bindinitdone="onCameraInitDone"
+        binderror="onCameraError"
+      ></camera>
+      <canvas
+        type="2d"
+        id="hand-overlay-canvas"
+        class="pip-overlay"
+      ></canvas>
+    </view>
+
+    <view class="pip-meter">
+      <text class="pip-meter-icon">✊</text>
+      <view class="pip-meter-track">
+        <view class="pip-meter-fill" style="width: {{opennessPct}}%;"></view>
+      </view>
+      <text class="pip-meter-icon">🖐</text>
+    </view>
+  </view>
+
+  <!-- 底部居中四态切换轻玻璃胶囊 -->
+  <view class="bottom-dock {{immersive ? 'ui-hidden' : ''}}">
+    <view class="mode-dock">
+      <view
+        wx:for="{{modes}}"
+        wx:key="id"
+        class="mode-item {{currentMode === item.id ? 'mode-item--active mode-item--' + item.id : ''}}"
+        data-mode="{{item.id}}"
+        bindtap="selectMode"
+      >
+        <text class="mode-emoji">{{item.emoji}}</text>
+        <text class="mode-name">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 纯净沉浸模式恢复按钮 -->
+  <view class="restore-btn" wx:if="{{immersive}}" bindtap="exitImmersive">
+    <text>显示控制栏</text>
+  </view>
+
+  <!-- 隐私授权弹窗（微信体验版/正式版开启摄像头前需同意隐私保护指引） -->
+  <view class="privacy-mask" wx:if="{{showPrivacyModal}}">
+    <view class="privacy-dialog">
+      <text class="privacy-title">需要同意隐私保护指引</text>
+      <text class="privacy-desc">
+        开启前置摄像头仅用于在本地实时识别手势控制 3D 圣诞树，画面不会上传或保存。请先阅读并同意
+      </text>
+      <text class="privacy-link" bindtap="openPrivacyContract">{{privacyContractName}}</text>
+      <view class="privacy-actions">
+        <button class="privacy-btn privacy-btn--cancel" bindtap="onRejectPrivacy">暂不开启</button>
+        <button
+          id="agree-privacy-btn"
+          class="privacy-btn privacy-btn--agree"
+          open-type="agreePrivacyAuthorization"
+          bindagreeprivacyauthorization="onAgreePrivacy"
+        >同意并开启</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轻量自定义 Toast -->
+  <view class="scene-toast {{toastVisible ? 'scene-toast--show' : ''}}">
+    <text>{{toastText}}</text>
+  </view>
+</view>

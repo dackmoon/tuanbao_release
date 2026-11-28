@@ -1,0 +1,121 @@
+<view class="tools-page page-shell">
+  <!-- 柔和环境光斑：为顶部 iOS 轻玻璃小组件提供真实透出层次 -->
+  <view class="tools-ambient tools-ambient--warm"></view>
+  <view class="tools-ambient tools-ambient--gold"></view>
+
+  <!-- 顶部主屏标题 -->
+  <view class="tools-header page-section">
+    <view class="tools-header-copy">
+      <text class="tools-date">{{todayLabel}}</text>
+      <text class="tools-title">团宝儿的工具箱</text>
+    </view>
+    <view class="tools-count-pill surface-subtle">
+      <text class="tools-count-text">{{readyCount}} 个可用</text>
+    </view>
+  </view>
+
+  <!-- 顶部 iOS 风格精选轻玻璃小组件（Widget） -->
+  <view class="featured-widget page-section surface-glass" bindtap="openFeatured">
+    <view class="widget-top">
+      <view class="widget-copy">
+        <text class="widget-eyebrow">{{featured.eyebrow}}</text>
+        <text class="widget-title">{{featured.title}}</text>
+        <text class="widget-desc">{{featured.description}}</text>
+      </view>
+
+      <!-- 圣诞树星光艺术微缩预览 -->
+      <view class="widget-preview">
+        <view class="preview-star"></view>
+        <view class="preview-tree preview-tree--top"></view>
+        <view class="preview-tree preview-tree--mid"></view>
+        <view class="preview-tree preview-tree--bot"></view>
+        <view class="preview-spark preview-spark--a"></view>
+        <view class="preview-spark preview-spark--b"></view>
+        <view class="preview-spark preview-spark--c"></view>
+      </view>
+    </view>
+
+    <view class="widget-footer">
+      <view class="widget-tags">
+        <text class="widget-tag" wx:for="{{featured.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="widget-cta">
+        <text>{{featured.actionText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- iPhone 主屏 4 列应用图标网格 -->
+  <view class="apps-section page-section">
+    <view class="apps-section-header">
+      <text class="apps-section-title">全部应用</text>
+      <text class="apps-section-hint">点击图标即可进入</text>
+    </view>
+
+    <view class="app-grid">
+      <view
+        wx:for="{{apps}}"
+        wx:key="id"
+        class="app-cell {{item.status === 'coming' ? 'app-cell--coming' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapApp"
+      >
+        <!-- iOS 风格大圆角独立应用图标 -->
+        <view class="app-icon app-icon--{{item.iconType}}">
+          <view class="app-icon-gloss"></view>
+
+          <!-- 星愿圣诞树定制图标 -->
+          <view class="glyph-tree" wx:if="{{item.iconType === 'tree'}}">
+            <view class="glyph-tree-star"></view>
+            <view class="glyph-tree-l1"></view>
+            <view class="glyph-tree-l2"></view>
+            <view class="glyph-tree-l3"></view>
+            <view class="glyph-tree-dot glyph-tree-dot--1"></view>
+            <view class="glyph-tree-dot glyph-tree-dot--2"></view>
+            <view class="glyph-tree-trunk"></view>
+          </view>
+
+          <!-- 奇幻立体书定制图标 -->
+          <view class="glyph-book" wx:elif="{{item.iconType === 'book'}}">
+            <view class="glyph-book-left"></view>
+            <view class="glyph-book-right"></view>
+            <view class="glyph-book-spark"></view>
+          </view>
+
+          <!-- 3D 小电梯定制图标 -->
+          <view class="glyph-elevator" wx:elif="{{item.iconType === 'elevator'}}">
+            <view class="glyph-elev-frame">
+              <view class="glyph-elev-door"></view>
+              <view class="glyph-elev-door"></view>
+            </view>
+            <view class="glyph-elev-arrows">
+              <view class="glyph-elev-up"></view>
+              <view class="glyph-elev-down"></view>
+            </view>
+          </view>
+
+          <!-- 家庭备忘录图标（复用统一 Tabler 图标） -->
+          <view class="glyph-memo" wx:elif="{{item.iconType === 'memo'}}">
+            <view class="glyph-memo-top"></view>
+            <view class="glyph-memo-line"></view>
+            <view class="glyph-memo-line glyph-memo-line--short"></view>
+            <view class="glyph-memo-line glyph-memo-line--mid"></view>
+          </view>
+
+          <!-- 角标 -->
+          <view class="app-badge {{item.status === 'ready' ? 'app-badge--live' : ''}}" wx:if="{{item.badge}}">
+            <text>{{item.badge}}</text>
+          </view>
+        </view>
+
+        <text class="app-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部轻量提示卡片 -->
+  <view class="tools-footer-note page-section surface-solid">
+    <view class="footer-note-dot"></view>
+    <text class="footer-note-text">3D 圣诞树已原生适配小程序，更多 3D 互动与家庭小工具持续上新中</text>
+  </view>
+</view>
