@@ -1,0 +1,9 @@
+{
+  "pageOrientation": "landscape",
+  "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#1c3329",
+  "backgroundColor": "#1c3329",
+  "disableScroll": true,
+  "usingComponents": {}
+}

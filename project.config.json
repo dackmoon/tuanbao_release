@@ -41,7 +41,7 @@
     "disableUseStrict": false,
     "useCompilerPlugins": false,
     "condition": false,
-    "disableSWC": true
+    "disableSWC": false
   },
   "appid": "wxcd240befbe03c7b8",
   "projectname": "quickstart-wx-cloud",

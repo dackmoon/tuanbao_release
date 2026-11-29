@@ -1,0 +1,257 @@
+<view class="book-house {{lampOn ? 'lamp-on' : 'lamp-off'}}">
+  <!-- 全屏 WebGL 3D 立体书画布（阅读态全屏呈现左右双页） -->
+  <canvas
+    type="webgl"
+    id="book-webgl-canvas"
+    class="webgl-stage {{viewMode === 'reading' ? 'webgl-stage--visible' : ''}}"
+    disable-scroll="true"
+    bindtouchstart="onStageTouchStart"
+    bindtouchmove="onStageTouchMove"
+    bindtouchend="onStageTouchEnd"
+    bindtouchcancel="onStageTouchEnd"
+  ></canvas>
+
+  <!-- 顶部横屏安全区 HUD -->
+  <view class="top-hud" style="padding-top: {{hudTop}}px;">
+    <view class="hud-left">
+      <view class="circle-btn" bindtap="onTapBack">
+        <text class="back-arrow">‹</text>
+      </view>
+      <view class="brand-pill">
+        <text class="brand-star">★</text>
+        <text class="brand-name">{{viewMode === 'reading' ? activeBookTitle : '星光绘本屋'}}</text>
+      </view>
+      <view class="progress-pill">
+        <text class="progress-star">✦</text>
+        <text class="progress-num">{{discoveredCount}} / {{totalDiscoveries}}</text>
+      </view>
+    </view>
+
+    <!-- 右侧工具按钮（自动避让微信横屏右上角胶囊） -->
+    <view class="hud-right" style="margin-right: {{capsuleSafeRight}}px;">
+      <view class="hud-tool-btn {{lampOn ? 'hud-tool-btn--warm' : ''}}" bindtap="toggleLamp">
+        <text class="hud-tool-emoji">{{lampOn ? '💡' : '🌙'}}</text>
+        <text class="hud-tool-text">{{lampOn ? '暖灯' : '夜读'}}</text>
+      </view>
+      <view class="hud-tool-btn {{!muted ? 'hud-tool-btn--warm' : ''}}" bindtap="toggleMute">
+        <text class="hud-tool-emoji">{{muted ? '🔇' : '🎵'}}</text>
+        <text class="hud-tool-text">{{muted ? '静音' : '声景'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= 视图 1：横屏吉卜力绘本屋书架大厅 ================= -->
+  <view class="shelf-view {{viewMode === 'shelf' ? '' : 'shelf-view--hidden'}}">
+    <image
+      wx:if="{{wallpaperUrl}}"
+      class="room-wallpaper"
+      src="{{wallpaperUrl}}"
+      mode="aspectFill"
+    ></image>
+    <view class="room-lighting-veil"></view>
+    <view class="lamp-halo"></view>
+
+    <!-- 可拉绳互动星星台灯挂坠 -->
+    <view class="lamp-pull {{lampPulling ? 'lamp-pull--pulled' : ''}}" bindtap="toggleLamp">
+      <view class="lamp-cord"></view>
+      <view class="lamp-star-charm">✦</view>
+    </view>
+
+    <!-- 主内容区：左书架横向陈列 + 右羊皮纸藏书简介卡 -->
+    <view class="shelf-main">
+      <!-- 左侧：原木书架 6 本精装立体书横向滚动陈列 -->
+      <view class="shelf-left">
+        <view class="shelf-caption">
+          <text class="shelf-caption-leaf">❦</text>
+          <text>轻点书架上的绘本，翻开 3D 立体童话世界</text>
+          <text class="shelf-caption-leaf">❦</text>
+        </view>
+
+        <scroll-view
+          class="books-scroll"
+          scroll-x="true"
+          enhanced="true"
+          show-scrollbar="false"
+        >
+          <view class="books-row">
+            <view
+              wx:for="{{books}}"
+              wx:key="id"
+              class="hardcover-book {{index === focusedIndex ? 'hardcover-book--active' : ''}}"
+              data-index="{{index}}"
+              data-id="{{item.id}}"
+              bindtap="onSelectShelfBook"
+            >
+              <view class="book-spine" style="background: {{item.spineColor}};"></view>
+              <view class="book-pages-edge"></view>
+
+              <view class="book-cover" style="background: {{item.fallbackGradient}};">
+                <image
+                  wx:if="{{item.coverUrl}}"
+                  class="book-cover-img"
+                  src="{{item.coverUrl}}"
+                  mode="aspectFill"
+                ></image>
+                <view class="book-cover-vignette"></view>
+                <view class="book-cover-gold-frame"></view>
+
+                <view class="book-state-tag {{item.playable ? 'book-state-tag--play' : ''}}">
+                  <text>{{item.playable ? '✦ 可玩' : '珍藏'}}</text>
+                </view>
+
+                <view class="book-cover-title-box">
+                  <text class="book-cover-title">{{item.title}}</text>
+                </view>
+              </view>
+
+              <view class="book-ribbon" style="background: {{item.ribbonColor}};"></view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <!-- 悬空原木书架搁板 -->
+        <view class="wood-plank">
+          <view class="wood-plank-top"></view>
+          <view class="wood-plank-front"></view>
+        </view>
+      </view>
+
+      <!-- 右侧：吉卜力羊皮纸精选详情卡片 -->
+      <view class="shelf-right parchment-card">
+        <view class="parchment-corner tl">❧</view>
+        <view class="parchment-corner tr">❧</view>
+        <view class="parchment-corner bl">❧</view>
+        <view class="parchment-corner br">❧</view>
+
+        <view class="detail-meta-row">
+          <text class="detail-author">{{focusedBook.authorTag}}</text>
+          <text class="detail-pages-chip">{{focusedBook.playable ? focusedBook.pagesCount + ' 跨页立体剧场' : '筹备中'}}</text>
+        </view>
+
+        <text class="detail-title">{{focusedBook.title}}</text>
+        <text class="detail-subtitle">{{focusedBook.subtitle}}</text>
+        <text class="detail-blurb">{{focusedBook.blurb}}</text>
+
+        <view
+          class="parchment-cta {{focusedBook.playable ? 'parchment-cta--warm' : ''}}"
+          data-id="{{focusedBook.id}}"
+          bindtap="onOpenFocusedBook"
+        >
+          <text>{{focusedBook.playable ? '✦ 翻开这本立体书' : '查看藏书简介'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ================= 视图 2：横屏 3D 立体书阅读 HUD（左卡右景 0 遮挡） ================= -->
+  <view class="reading-hud" wx:if="{{viewMode === 'reading'}}">
+    <!-- 左页位置：吉卜力丝带书签羊皮纸故事卡（右侧 100% 留给 3D 立体纸雕剧场） -->
+    <view class="story-card parchment-card">
+      <view class="bookmark-ribbon">
+        <text>第 {{currentSpreadIndex + 1}} / {{totalSpreads}} 页</text>
+      </view>
+      <view class="parchment-corner tr">❧</view>
+      <view class="parchment-corner bl">❧</view>
+      <view class="parchment-corner br">❧</view>
+
+      <text class="story-title">{{spreadTitle}}</text>
+      <view class="story-divider"></view>
+      <text class="story-body">{{storyText}}</text>
+
+      <view class="story-hint-row" wx:if="{{hintText}}">
+        <view class="hint-dot"></view>
+        <text class="hint-text">{{hintText}}</text>
+      </view>
+    </view>
+
+    <!-- 右侧舞台上方轻引导（5 秒自动淡出） -->
+    <view class="stage-parallax-hint {{showStageTip ? '' : 'stage-parallax-hint--hide'}}">
+      <text>轻点右侧发光角色推进故事 · 轻滑画面感受 3D 纸雕景深</text>
+    </view>
+
+    <!-- 底部居中超轻量横排翻页控制胶囊 -->
+    <view class="reading-controls">
+      <view
+        class="nav-circle {{currentSpreadIndex <= 0 || isBusy ? 'nav-circle--disabled' : ''}}"
+        bindtap="prevSpread"
+      >
+        <text>←</text>
+      </view>
+
+      <view
+        class="center-capsule {{isBusy ? 'center-capsule--busy' : ''}}"
+        bindtap="onTapCenterAction"
+      >
+        <text class="capsule-star">✦</text>
+        <text class="capsule-text">{{centerActionLabel}}</text>
+      </view>
+
+      <view
+        class="nav-circle {{currentSpreadIndex >= totalSpreads - 1 || isBusy ? 'nav-circle--disabled' : ''}}"
+        bindtap="nextSpread"
+      >
+        <text>→</text>
+      </view>
+
+      <view class="mini-pill" wx:if="{{isZoomedIn}}" bindtap="resetCameraView">
+        <text>返回全景</text>
+      </view>
+
+      <view class="mini-pill" bindtap="closeBookToShelf">
+        <text>放回书架</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未上线藏书预览弹层（横屏双栏排版） -->
+  <view class="modal-mask" wx:if="{{previewBook}}" bindtap="closePreviewModal">
+    <view class="preview-modal parchment-card" catchtap="noop">
+      <view class="parchment-corner tl">❧</view>
+      <view class="parchment-corner tr">❧</view>
+      <view class="parchment-corner bl">❧</view>
+      <view class="parchment-corner br">❧</view>
+
+      <view class="preview-cover" style="background: {{previewBook.fallbackGradient}};">
+        <image
+          wx:if="{{previewBook.coverUrl}}"
+          class="preview-cover-img"
+          src="{{previewBook.coverUrl}}"
+          mode="aspectFill"
+        ></image>
+      </view>
+
+      <view class="preview-body">
+        <text class="preview-tag">✦ 绘本馆珍藏</text>
+        <text class="preview-title">{{previewBook.title}}</text>
+        <text class="preview-sub">{{previewBook.subtitle}}</text>
+        <text class="preview-blurb">{{previewBook.blurb}}</text>
+        <text class="preview-coming-note">立体纸雕正在绘制中，可以先翻开《追光的小狐狸》或《胡桃夹子》～</text>
+        <view class="preview-btns">
+          <view class="parchment-cta parchment-cta--warm preview-cta" bindtap="openFeaturedFromPreview">
+            <text>先读《追光的小狐狸》</text>
+          </view>
+          <view class="parchment-cta preview-cta" bindtap="closePreviewModal">
+            <text>放回书架</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按书懒加载进度遮罩 -->
+  <view class="loading-mask" wx:if="{{loadingBook}}">
+    <view class="loading-card parchment-card">
+      <view class="loading-emblem">✦</view>
+      <text class="loading-title">{{loadingTitle}}</text>
+      <text class="loading-status">{{loadingStatus}}</text>
+      <view class="loading-bar-track">
+        <view class="loading-bar-fill" style="width: {{loadingProgress}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轻量 Toast -->
+  <view class="book-toast {{toastVisible ? 'book-toast--show' : ''}}">
+    <text>{{toastText}}</text>
+  </view>
+</view>

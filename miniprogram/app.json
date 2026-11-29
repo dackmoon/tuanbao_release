@@ -19,13 +19,21 @@
         "pages/home/home",
         "pages/christmas-tree/christmas-tree"
       ]
+    },
+    {
+      "root": "subpackages/popup-book",
+      "name": "popupBook",
+      "pages": [
+        "pages/book/book"
+      ]
     }
   ],
   "window": {
-    "backgroundTextStyle":"light",
+    "backgroundTextStyle": "light",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "团宝儿的家园",
-    "navigationBarBackgroundColor": "#ffffff"
+    "navigationBarBackgroundColor": "#ffffff",
+    "pageOrientation": "portrait"
   },
   "tabBar": {
     "custom": true,

@@ -16,3 +16,6 @@ node_modules/
 
 # 备份产物
 *.zip
+
+# 绘本云存储待上传素材产物（上传至微信云存储，不入代码仓库）
+tools/popup-book/dist-cloud-art/

@@ -34,10 +34,10 @@ const TOOL_APPS = [
     name: '奇幻立体书',
     subtitle: '3D 绘本翻页',
     category: '3d',
-    status: 'coming',
+    status: 'ready',
     iconType: 'book',
-    badge: '规划中',
-    url: ''
+    badge: '3D',
+    url: '/subpackages/popup-book/pages/book/book'
   },
   {
     id: 'elevator-3d',
